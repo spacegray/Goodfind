@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796119200000,
+      "tag": "0000_shopping_budget",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796122905595,
+      "tag": "0001_discovered_products",
+      "breakpoints": true
+    }
+  ]
+}

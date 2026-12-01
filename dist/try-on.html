@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A Goodfind virtual fitting room prototype: two sample models, two colorways and optional styling guidance."><title>Goodfind | The Fitting Room</title><link rel="stylesheet" href="try-on.css?v=12"><script type="module" src="try-on.mjs?v=16"></script><link rel="stylesheet" href="/mobile-polish.css?v=24"></head>
+<body>
+<header class="top"><a href="./" class="wordmark" aria-label="Goodfind home">goodfind<span>.</span></a><a href="photo-guide.html" class="guide-nav">Photo guide</a></header>
+<main><aside class="fitting-listing-context" id="fitting-listing-context" aria-label="Listing you came from" hidden><div><p><strong>From your listing:</strong> <span id="fitting-listing-name"></span></p><p>The separate color demo below uses a sample skirt, not this listing.</p></div><a id="fitting-listing-back">Back to listing</a></aside><section id="listing-overlay" aria-labelledby="listing-preview-title" hidden>
+  <div class="overlay-intro"><p class="eyebrow">THE FITTING ROOM · PRIVATE PREVIEW</p>
+    <h1 id="listing-preview-title">Put it on <em>your photo.</em></h1>
+    <p>Place a 2D item image over your photo to see how the color and silhouette look together. It’s not an AI fitting or a size prediction.</p>
+  </div>
+  <div class="overlay-layout">
+    <div class="overlay-preview">
+      <p data-stage-placeholder>Your photo preview will appear here.</p>
+      <div class="overlay-stage" data-stage role="group" aria-label="Original photo" hidden>
+        <img class="overlay-base" alt="Your selected photo" data-photo hidden>
+        <img class="overlay-base" alt="Fictional sample model" data-sample-photo hidden>
+        <div class="overlay-layer" data-layer aria-hidden="true" hidden></div>
+      </div>
+      <p class="fine" data-sample-note hidden>Fictional sample photo</p>
+    </div>
+    <div class="overlay-settings">
+      <p class="eyebrow">1 · CHOOSE A PHOTO</p>
+      <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" data-photo-pick hidden>
+      <div class="overlay-actions">
+        <button type="button" class="photo-trigger" data-photo-trigger>Choose photo</button>
+        <button type="button" class="photo-remove" data-use-sample>Use sample photo</button>
+        <span data-photo-selection hidden>Photo selected</span>
+        <button type="button" class="photo-remove" data-photo-remove hidden>Remove photo</button>
+      </div>
+      <p class="fine">Use a well-lit photo. <a href="photo-guide.html">See examples</a>. Photos stay in this tab and aren’t uploaded or saved.</p>
+      <p role="status" class="overlay-status" data-photo-status></p>
+      <p class="eyebrow">2 · CHOOSE THE ITEM</p>
+      <p class="overlay-source" role="status" data-item-source>No built-in cutout for this listing yet. Add a transparent PNG or WebP of the item to preview it.</p>
+      <input type="file" accept="image/png,image/webp,.png,.webp" data-cutout hidden>
+      <div class="overlay-actions">
+        <button type="button" class="photo-remove" data-cutout-trigger>Choose item cutout</button>
+        <button type="button" class="photo-remove" data-switch-source hidden>Use seller item</button>
+      </div>
+      <p role="status" class="overlay-status" data-overlay-status></p>
+      <fieldset class="overlay-placement" data-placement disabled>
+        <legend>3 · POSITION THE ITEM</legend>
+        <p class="fine">Drag the item or use the sliders. Your original photo is unchanged.</p>
+        <label>Left / right<input type="range" name="x" min="0" max="100" value="50"></label>
+        <label>Up / down<input type="range" name="y" min="0" max="100" value="52"></label>
+        <label>Size<input type="range" name="size" min="5" max="100" value="40"></label>
+        <label>Turn<input type="range" name="angle" min="-90" max="90" value="0"></label>
+        <div class="overlay-actions">
+          <label class="overlay-original"><input type="checkbox" data-show-original> Show original</label>
+          <button type="button" class="photo-remove" data-reset>Reset placement</button>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</section><goodfind-try-on></goodfind-try-on><noscript>This fitting room mock-up needs JavaScript to switch models and colors.</noscript></main>
+<script src="/retailer-products.js?v=23" defer></script><script src="/catalog.js?v=13" defer></script><script src="/discovery.js" defer></script><script src="/overlay-sources.js?v=12" defer></script><script src="/fitting-entry.js?v=12" defer></script></body></html>
