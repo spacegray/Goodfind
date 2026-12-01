@@ -2,13 +2,13 @@
 
 [**Try the live demo**](https://goodfind-shopping-studio.urbansafariwear.chatgpt.site/)
 
-Goodfind is a shopping studio for finding things you’ll actually use and wear. Browse thoughtfully curated products, organize what you’re looking for, and see how pieces work together before you buy. It’s a work in progress. Check back soon.
+Goodfind is a shopping studio for discovering products, organizing shopping lists, and styling pieces together before you buy. The project is in active development. Check back for new features.
 
 ![Goodfind editorial artwork](dist/assets/goodfind-editorial-wide.jpg)
 
-## What you can try
+## Features
 
-| Feature | What’s working |
+| Feature | Experience |
 | --- | --- |
 | **Discover and compare** | Browse real retailer picks and clearly labeled samples in [Closer Look](https://goodfind-shopping-studio.urbansafariwear.chatgpt.site/#sample-catalog). Open a product for a larger photo, details, similar finds, and a retailer link. Compare up to three catalog finds. Check sellers for current price and availability. |
 | **Mobile browsing** | Search directly from the portrait hero. In Closer Look, one **Filters** panel holds category, store, and sort. Browse eight cards at a time with **Load more**. Returning from a listing restores your filters and the number of cards you loaded. |
@@ -16,9 +16,9 @@ Goodfind is a shopping studio for finding things you’ll actually use and wear.
 | **Shopping lists and search** | Add items one per line, check them off, and save named lists. Accept a text suggestion by tapping it or pressing Tab. **Find matches** looks locally first, then checks previously found listings, then can show Google Shopping results inline if live search is available. |
 | **Favorites and outfits** | Save catalog finds and eligible shopping results, group catalog favorites into collections, and put pieces together in the outfit studio. |
 | **Fitting room preview** | Use the [photo guide](https://goodfind-shopping-studio.urbansafariwear.chatgpt.site/photo-guide.html), then try a 2D overlay in the [fitting room](https://goodfind-shopping-studio.urbansafariwear.chatgpt.site/try-on.html). The BAGGU Fig Crescent Bag has a supported listing overlay. Other wearables can use a transparent PNG or WebP that you supply. Photos stay in the current tab. This does not estimate fit or sizing. |
-| **Demo cart** | Add clearly marked sample items and check out with $200 in simulated credit. No payment, order, or fulfillment occurs. Real retailer listings go to the seller. |
+| **Demo cart** | Explore the checkout flow with sample items and $200 in simulated credit. The demo does not process payments or place orders. Real retailer listings link directly to sellers. |
 
-## How it’s built
+## Architecture
 
 - **Frontend:** responsive HTML, CSS, and JavaScript. Lists, favorites, collections, preferences, outfits, and demo-cart state stay in this browser. There is no account sync.
 - **Catalog:** hand-curated retailer products and demo samples. `catalog/retailer-edit.json` is the source for generated retailer data. Keep stable product IDs and a distinct listing photo for each new item.
