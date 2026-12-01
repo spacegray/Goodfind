@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Test the Goodfind cart and checkout with sample products and simulated credit."><title>Demo Cart | Goodfind</title><link rel="stylesheet" href="/style.css?v=13"><link rel="stylesheet" href="/demo-cart.css?v=14"><link rel="stylesheet" href="/mobile-polish.css?v=24"></head>
+<body class="cart-body">
+<a class="skip" href="#demo-cart-page">Skip to cart</a>
+<header><a class="logo" href="/" aria-label="Goodfind home">goodfind<span>✳</span></a><nav aria-label="Main navigation"><a href="/#sample-catalog">Discover</a><a href="/#saved">Saved</a></nav></header>
+<main class="wrap cart-page" id="demo-cart-page">
+  <a class="cart-back" href="/#sample-catalog">Back to Closer Look</a>
+  <section class="cart-hero" aria-labelledby="cart-title">
+    <p class="eyebrow">GOODFIND · PORTFOLIO DEMO</p>
+    <h1 id="cart-title" tabindex="-1">The demo <em>cart.</em></h1>
+    <p>Start with <strong>$200 in demo credit</strong> and see how checkout works. Only sample items can be added. No money, payment details, or shipping information is collected.</p>
+  </section>
+  <p id="cart-status" class="cart-status" role="status"></p>
+  <p id="cart-unavailable" role="alert" hidden>The demo cart needs browser storage. Checkout is disabled.</p>
+  <section class="cart-receipt" id="cart-receipt" aria-labelledby="cart-receipt-title" hidden>
+    <p class="eyebrow">SIMULATED RECEIPT</p><h2 id="cart-receipt-title" tabindex="-1">Demo order complete.</h2>
+    <p id="cart-receipt-copy"></p><p id="cart-receipt-balance"></p><p>No charge was made and nothing will ship.</p>
+  </section>
+  <div class="cart-layout">
+    <section class="cart-box" aria-labelledby="cart-items-title">
+      <div class="cart-section-heading"><h2 id="cart-items-title" tabindex="-1">Your samples</h2><p id="cart-count">0 items</p></div>
+      <p id="cart-empty">Your cart is empty. Choose a sample below or add one from its detail page.</p>
+      <ul class="cart-list" id="cart-lines"></ul>
+      <section id="cart-start" aria-labelledby="cart-start-title"><h3 id="cart-start-title" tabindex="-1">Quick picks for the demo</h3><ul class="cart-list" id="cart-picks"></ul></section>
+    </section>
+    <section class="cart-box cart-summary" aria-labelledby="cart-summary-title">
+      <p class="eyebrow">SAMPLE CHECKOUT</p><h2 id="cart-summary-title">Order summary</h2>
+      <dl><div><dt>Demo credit available</dt><dd id="cart-balance">—</dd></div><div><dt>Demo order total</dt><dd id="cart-subtotal">—</dd></div><div id="cart-remaining-row"><dt>Credit left after checkout</dt><dd id="cart-remaining">—</dd></div></dl>
+      <p class="cart-shortfall" id="cart-shortfall" hidden></p>
+      <button type="button" class="dark-btn" id="cart-checkout" disabled>Place demo order</button>
+      <p>Demo prices only. No taxes, shipping, or real charges.</p>
+      <details id="cart-reset-menu"><summary>Reset the demo</summary><p>Clears this demo cart and receipt, and restores $200 in demo credit. Your favorites and shopping lists are unchanged.</p>
+        <div class="cart-reset-controls"><button type="button" id="cart-reset" class="outline">Reset credit and cart</button><button type="button" id="cart-reset-cancel" class="outline">Cancel</button></div>
+      </details>
+    </section>
+  </div>
+  <noscript><p>Enable JavaScript to try demo checkout.</p></noscript>
+</main>
+<footer><div><a class="logo" href="/">goodfind<span>✳</span></a><p>Find your kind of good.</p></div><a href="/#sample-catalog">Closer Look</a></footer>
+<script src="/retailer-products.js?v=23" defer></script><script src="/catalog.js?v=13" defer></script><script src="/demo-cart.js?v=14" defer></script><script src="/demo-cart-ui.js?v=14" defer></script>
+</body></html>

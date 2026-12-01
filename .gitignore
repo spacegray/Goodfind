@@ -1,8 +1,3 @@
-__pycache__/
-*.py[cod]
-*.sqlite3
-*.sqlite3-*
-.env
-.env.*
-.openai/
-.DS_Store
+.sites-checkout/
+
+dist/server/

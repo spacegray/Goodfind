@@ -75,3 +75,38 @@
 .benefits{background:linear-gradient(110deg,#dbc6bc 0%,#e5d3d0 38%,#d5c9d7 62%,#e4d3c3 100%)}
 .art-tag{background:rgba(255,248,242,.93);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 @media(max-width:800px){.feature{background-position:26% center}.outfit{background-position:70% center}}
+
+/* Hosted edition: one clear mobile action, with the full catalog below. */
+.hero-browse{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:14px;padding:9px 16px;background:#baef63;border:1px solid #baef63;color:#28131b!important;border-radius:999px;font-weight:750;text-decoration:none}
+.hero-browse:hover{background:#d3ff8b}.hero-browse:focus-visible{outline:3px solid white;outline-offset:3px}
+#sample-catalog{scroll-margin-top:82px}
+@media(max-width:800px){.hero-browse{margin-top:8px}.demo{line-height:1.4}.catalog-tools{flex-wrap:wrap}.catalog-tools select{max-width:100%}.hero-copy .search{max-width:100%}}
+@media(max-width:390px){.hero-copy h1{font-size:clamp(2.3rem,12vw,3.65rem)}.hero-browse{padding-inline:13px}}
+@media(max-width:800px){.outfit{grid-template-columns:minmax(0,1fr)}.outfit>div,.outfit-panel,.outfit-controls{min-width:0}.outfit-controls select{min-width:0;max-width:100%}.outfit-items{min-width:0;overflow-wrap:anywhere}}
+
+.hero-demo-links{display:flex;flex-wrap:wrap;align-items:center;column-gap:1.25rem;row-gap:.15rem}.hero-demo-links a{min-block-size:44px;align-content:center}
+
+/* Keep the Closer Look photo grid, without letting long labels widen its tracks. */
+#products{grid-template-columns:repeat(4,minmax(0,1fr))}
+#products .product{min-width:0}
+.product .image>.product-image-link{display:block;height:100%}
+.product-image-link:focus-visible{outline:3px solid #baef63;outline-offset:-4px}
+.product .image .badge{pointer-events:none}
+.product h3 a{color:inherit;text-decoration:none}
+.product h3 a:hover,.product h3 a:focus-visible{text-decoration:underline;text-underline-offset:.18em}
+.product-actions a,.product-actions button{overflow-wrap:anywhere}
+@media(max-width:900px){#products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){#products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep short actions legible at tablet widths as the catalog grows. */
+#products .product-actions{flex-wrap:wrap;gap:4px 12px}
+#products .product-actions>*{flex:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;line-height:1.25;min-height:34px;display:inline-flex;align-items:center}
+#products .badge{pointer-events:none}
+.catalog-web-next{margin:1.5rem 0 0;line-height:1.55}
+.catalog-web-next span{display:block;color:#65545a;font-size:.875rem}
+@media (min-width:641px) and (max-width:1000px){#products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){
+  .discovery .section-top{display:grid;align-items:start;gap:.25rem}
+  .discovery .sort select{max-width:100%}
+  #products .product-actions>*{min-height:40px}
+}

@@ -1,153 +1,48 @@
-# Goodfind ✳
+# Goodfind
 
-**Find your kind of good.**
+[**Try the live demo**](https://goodfind-shopping-studio.urbansafariwear.chatgpt.site/)
 
-A shopping discovery demo that brings ideas from multiple retailers into one space. Explore sample finds, build a shopping list, compare options, organize favorites, and put together a look.
+Goodfind is a shopping studio for discovering products, organizing shopping lists, and styling pieces together before you buy. The project is in active development. Check back for new features.
 
-**Work in progress, check back soon.**
+![Goodfind editorial artwork](dist/assets/goodfind-editorial-wide.jpg)
 
-![Goodfind desktop landing page](docs/screenshots/home-desktop.jpg)
+## Features
 
-The mobile and feature screenshots are coming soon.
-
-## The experience
-
-Goodfind is designed for the moment before checkout. A shopper can start with an idea, compare possible matches, save products for later, and follow a retailer link when ready. Store grouping makes it easier to see which saved finds might be purchased together.
-
-The catalog, prices, ratings, sizes, delivery estimates, and retailer listings in the demo are illustrative. Sample retailer links open a store search and do not represent verified product offers. Live search is optional and requires a separate provider key.
-
-## ✨ Current features
-
-- **Discover:** Browse sample fashion, beauty, home, and accessory listings; filter by category or retailer; sort the demo catalog.
-- **Search:** Find sample catalog matches from the main search or from an individual shopping-list item. When configured, the search also requests Google Shopping results via SerpApi and displays them in the page. Choose women, men, or everyone to refine the live search query. Sample catalog results are not gender classified.
-- **Compare:** Select up to three sample listings and compare their available details. Unknown values remain labeled as unknown.
-- **Shopping lists:** Add multiple items, mark items complete, search for matches, expand the list into a modal, and save named list snapshots in the browser.
-- **Favorites and collections:** Save sample products and web results, create and manage sample-product collections, and view saved products grouped by retailer with sample subtotals. Saved web details reflect the time they were saved and may become outdated.
-- **Outfit studio:** Add pieces, preview their images together, and save the look as a collection.
-- **Preferences:** Choose a shopping priority and interests. A single demo profile is stored locally in SQLite, and the demo feed gives selected categories priority.
-- **Responsive interface:** A mobile-friendly layout, keyboard-accessible controls, and reduced-motion support.
-
-## 🗺️ Planned features
-
-- Authenticated user accounts and separate profiles with cross-device syncing.
-- Persisted shopping lists, saved products, collections, and outfits associated with an account.
-- Broader live retailer coverage, product matching, and more reliable price and delivery comparisons.
-- Location-aware shipping and verified nearby stock when a source supports them.
-- Review comparison across sources and clearer product attribute details.
-- Material, ingredient, and sustainability preferences backed by reliable product information.
-- Personalized outfit suggestions, saved searches, and price-drop notifications.
-- Retailer grouping that considers actual shipping rules and product availability.
-
-A cart and checkout are outside the current demo. Purchases take place on retailer sites.
-
-## 🛠️ Technology
-
-| Area | Technology |
+| Feature | Experience |
 | --- | --- |
-| Frontend | HTML5, CSS3, vanilla JavaScript |
-| Local backend | Python 3 standard library HTTP server |
-| Demo database | SQLite |
-| Local browser data | localStorage |
-| Optional shopping results | SerpApi Google Shopping API |
-| Testing | Python unittest and Node.js built-in assertions |
+| **Discover and compare** | Browse real retailer picks and clearly labeled samples in [Closer Look](https://goodfind-shopping-studio.urbansafariwear.chatgpt.site/#sample-catalog). Open a product for a larger photo, details, similar finds, and a retailer link. Compare up to three catalog finds. Check sellers for current price and availability. |
+| **Mobile browsing** | Search directly from the portrait hero. In Closer Look, one **Filters** panel holds category, store, and sort. Browse eight cards at a time with **Load more**. Returning from a listing restores your filters and the number of cards you loaded. |
+| **Gift ideas** | Browse the [Gift Edit](https://goodfind-shopping-studio.urbansafariwear.chatgpt.site/#gifts), filter by gifts for men or women, or start with a suggested search. |
+| **Shopping lists and search** | Add items one per line, check them off, and save named lists. Accept a text suggestion by tapping it or pressing Tab. **Find matches** looks locally first, then checks previously found listings, then can show Google Shopping results inline if live search is available. |
+| **Favorites and outfits** | Save catalog finds and eligible shopping results, group catalog favorites into collections, and put pieces together in the outfit studio. |
+| **Fitting room preview** | Use the [photo guide](https://goodfind-shopping-studio.urbansafariwear.chatgpt.site/photo-guide.html), then try a 2D overlay in the [fitting room](https://goodfind-shopping-studio.urbansafariwear.chatgpt.site/try-on.html). The BAGGU Fig Crescent Bag has a supported listing overlay. Other wearables can use a transparent PNG or WebP that you supply. Photos stay in the current tab. This does not estimate fit or sizing. |
+| **Demo cart** | Explore the checkout flow with sample items and $200 in simulated credit. The demo does not process payments or place orders. Real retailer listings link directly to sellers. |
 
-## Getting started
+## Architecture
 
-### Requirements
+- **Frontend:** responsive HTML, CSS, and JavaScript. Lists, favorites, collections, preferences, outfits, and demo-cart state stay in this browser. There is no account sync.
+- **Catalog:** hand-curated retailer products and demo samples. `catalog/retailer-edit.json` is the source for generated retailer data. Keep stable product IDs and a distinct listing photo for each new item.
+- **Search:** a Cloudflare Worker serves the site and its search endpoints. The main search checks the curated and saved catalogs. An explicit unmatched **My List** lookup can use SerpApi’s Google Shopping Light results when configured and within the app limits.
+- **Storage:** Cloudflare D1 and SQL migrations. `shopping_budget` tracks daily and monthly upstream usage. `discovered_products` stores the product title, store, canonical link, and last-seen time for up to 30 days. It doesn’t store search phrases, visitor IDs, or snapshots of prices and photos.
 
-- Python 3.9 or newer.
-- Node.js for the JavaScript catalog checks.
-- An internet connection for remote sample images and optional shopping search.
+## Development
 
-No package installation is required for the local demo.
+From this branch’s root, with Node.js:
 
-### Run the app
-
-```bash
-cd Goodfind
-python3 server.py
+```sh
+node scripts/build-retailer-edit.cjs --check
+node --test tests/*
+node scripts/build-worker.mjs
 ```
 
-Open [http://127.0.0.1:8011](http://127.0.0.1:8011). Keep the terminal running while you explore the app. Press Control-C to stop it.
+After editing the retailer catalog, run `node scripts/build-retailer-edit.cjs` to regenerate its data. The Worker build goes to `dist/server/index.js`. For an independent deployment, use your own hosting project, apply `drizzle/` migrations to a D1 database bound as `DB`, and set `SERPAPI_API_KEY` as a runtime secret if you want live search. Never put a key in Git or the browser. See [server notes](server/README.md) for search limits and behavior.
 
-To use a different port, set `PORT` when starting the server:
+## Roadmap
 
-```bash
-PORT=8012 python3 server.py
-```
+- A digital closet and recommendations that show what goes with an item, not just what looks like it.
+- A more faithful photo try-on, with a separate optional stylist opinion and no sizing promises.
+- An in-store mobile workflow to scan an item and preview it before buying.
 
-### Optional: enable live shopping search
+## Release
 
-1. Obtain a SerpApi API key and review the provider's pricing and terms.
-2. In the terminal, set the key before starting the server. Replace the placeholder locally and do not commit your key:
-
-   ```bash
-   export SERPAPI_API_KEY='YOUR_KEY_HERE'
-   ```
-
-3. Start `python3 server.py` in the same terminal, then enter a search in Goodfind.
-
-The key is read by the server, not embedded in the browser code. The key lasts for the terminal session. Provider coverage, merchant links, images, prices, and shipping details may vary or be unavailable. Sample search works without a key.
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `SERPAPI_API_KEY` | No | Enables live shopping search. |
-| `PORT` | No | Sets the local server port; defaults to `8011`. |
-| `GOODFIND_DB_PATH` | No | Overrides the local SQLite database path. |
-
-## Data model
-
-### Implemented today
-
-The local SQLite database contains one `profile` record with `id` and `preferences` fields. Preferences are stored as JSON and include a priority and category interests. This is a **single-user local demo**, not a multi-user account system.
-
-Shopping lists, named list snapshots, favorites, collections, and outfit selections are stored in the browser's localStorage. Sample listings are defined in JavaScript. Data does not sync across browsers or devices. Clearing browser storage removes the browser-stored data.
-
-### Proposed multi-user schema
-
-The following relational model is a design for future development. It is not implemented in the current demo.
-
-| Entity | Key fields and purpose |
-| --- | --- |
-| `users` | `id`, email or identity-provider subject, timestamps. Account ownership and sign-in. |
-| `profiles` | `user_id`, preferred region, sizes, timestamps. One profile per user. |
-| `preference_values` | `user_id`, type, value. Interests, occasions, materials, and ingredient criteria; index by `user_id` and type. |
-| `retailers` | `id`, name, canonical domain. Retailer grouping and outbound links. |
-| `products` | `id`, brand, title, attributes, image reference, identifiers. Canonical items when matching is reliable. |
-| `offers` | `id`, `product_id`, `retailer_id`, source identifier, price, currency, availability, URL, observed time. Index source identifier and product plus retailer. |
-| `shopping_lists` | `id`, `user_id`, name, timestamps. A user can maintain multiple lists. |
-| `shopping_list_items` | `id`, `list_id`, query, status, position. Index `list_id` and position. |
-| `favorites` | `user_id`, `product_id`, saved time. Unique pair prevents duplicates. |
-| `collections` | `id`, `user_id`, name, timestamps. Saved groups and outfit collections. |
-| `collection_items` | `collection_id`, `product_id`, position. Unique collection and product pair. |
-| `outfits` | `id`, `user_id`, name, timestamps. Saved looks when independent outfit editing is introduced. |
-| `outfit_items` | `outfit_id`, `product_id`, role, position. Supports reusable pieces and ordering. |
-
-Products and offers are separate because a product can have multiple retailer listings with different prices or availability. Source identifiers and timestamps help avoid conflating variants and make freshness visible. A production version should enforce ownership and authorization on every user-owned record, validate external links, protect secrets, and apply provider-specific retention rules.
-
-## Project structure
-
-```text
-Goodfind/
-  dist/
-    index.html            App layout
-    style.css             Responsive styles and animation
-    app.js                Interface and local state
-    catalog.js            Sample listings and matching
-    web-favorites.js      Web listing validation and search preferences
-    assets/               Hero and sample product images
-  server.py               Local server, profile, and search proxy
-  tests/                  Catalog and server checks
-  README.md
-```
-
-## Tests
-
-```bash
-node tests/catalog.test.js
-node tests/web-favorites.test.js
-python3 -B -m unittest discover -s tests -p 'test_*.py'
-node --check dist/app.js
-```
-
-The search proxy requires a valid provider key and network access for an end-to-end live test. The included server binds to the local computer and is intended for development, not public production hosting.
+This branch documents the published **Sites v25** release (December 1, 2026), from source commit `4572b41f4c9676d32accebddbd0996e63bcba46c`. The existing Python edition remains on `main`.
