@@ -1,13 +1,345 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A Goodfind virtual fitting room prototype: two sample models, two colorways and optional styling guidance."><title>Goodfind | The Fitting Room</title><link rel="stylesheet" href="try-on.css?v=12"><script type="module" src="try-on.mjs?v=16"></script><link rel="stylesheet" href="/mobile-polish.css?v=24"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A Goodfind virtual fitting room prototype: two sample models, two colorways and optional styling guidance."><title>Goodfind | The Fitting Room</title><link rel="stylesheet" href="try-on.css?v=49"><script type="module" src="try-on.mjs?v=49"></script><link rel="stylesheet" href="/mobile-polish.css?v=24">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/goodfind-icon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/goodfind-favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/goodfind-icon-180.png">
+<link rel="stylesheet" href="/ai-fitting.css?v=55">
+<link rel="stylesheet" href="/palette.css?v=49">
+<link rel="stylesheet" href="/mens-fitting.css?v=parity1">
+<link rel="stylesheet" href="/fitting-landing.css?v=2">
+</head>
 <body>
-<header class="top"><a href="./" class="wordmark" aria-label="Goodfind home">goodfind<span>.</span></a><a href="photo-guide.html" class="guide-nav">Photo guide</a></header>
-<main><aside class="fitting-listing-context" id="fitting-listing-context" aria-label="Listing you came from" hidden><div><p><strong>From your listing:</strong> <span id="fitting-listing-name"></span></p><p>The separate color demo below uses a sample skirt, not this listing.</p></div><a id="fitting-listing-back">Back to listing</a></aside><section id="listing-overlay" aria-labelledby="listing-preview-title" hidden>
-  <div class="overlay-intro"><p class="eyebrow">THE FITTING ROOM · PRIVATE PREVIEW</p>
-    <h1 id="listing-preview-title">Put it on <em>your photo.</em></h1>
-    <p>Place a 2D item image over your photo to see how the color and silhouette look together. It’s not an AI fitting or a size prediction.</p>
+<header class="top"><a href="./" class="wordmark" aria-label="Goodfind home">goodfind<span>.</span></a><nav class="fitting-nav" aria-label="Fitting room"><a href="/try-on.html" class="guide-nav">All looks</a> <a href="/try-on#my-outfits" class="guide-nav" data-my-looks-nav>My Looks</a> <a href="photo-guide.html" class="guide-nav">Photo guide</a></nav></header>
+<main><section id="featured-fitting" class="ai-fitting fitting-hub" aria-labelledby="featured-fitting-title">
+  <div class="fitting-hub-intro">
+    <p class="eyebrow">GOODFIND FITTING ROOM</p>
+    <h2 id="featured-fitting-title">See it on. <em>Make it yours.</em></h2>
+    <p>Start with a curated outfit, or pick just one piece. See it styled on a model, then try it on your own photo if you have access to the AI pilot.</p>
   </div>
+  <div class="fitting-edit-grid">
+    <a class="fitting-edit-card" href="/try-on.html?item=micas-corset&amp;look=after-hours">
+      <img src="/assets/micas-look-after-hours.webp" width="408" height="512" alt="" loading="lazy" decoding="async">
+      <span class="fitting-edit-label"><span class="fitting-edit-kicker">MICAS WOMEN’S EDIT</span><strong>Burgundy after hours</strong></span>
+    </a>
+    <a class="fitting-edit-card" href="/try-on.html?item=quince-edit-navy-canvas">
+      <img src="/assets/winter-navy-teak.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+      <span class="fitting-edit-label"><span class="fitting-edit-kicker">QUINCE MEN’S EDIT</span><strong>Navy + teak</strong></span>
+    </a>
+  </div>
+  <p class="fitting-hub-classics">Also try <a href="/try-on.html?item=quince-black-kaia&amp;look=skirt-kaia">silk skirt + Kaia</a>, <a href="/try-on.html?item=quince-wine-silk-skirt">just the silk skirt</a>, <a href="/try-on.html?item=quince-black-kaia">just the Kaia</a>, <a href="/try-on.html?item=quince-dark-fossil-polo&amp;look=knit-belt">knit + woven belt</a>, or the <a href="/try-on.html?item=baggu-fig-crescent-bag">BAGGU Crescent</a>.</p>
+</section><section class="ai-fitting knit-fitting" id="mens-fitting" aria-labelledby="mens-fitting-title" hidden>
+  <div class="ai-copy knit-copy">
+    <p class="eyebrow">GOODFIND FITTING ROOM · MEN’S EDIT</p>
+    <h2 id="mens-fitting-title">The men’s <em>edit.</em></h2>
+    <p data-mens-style-note>A soft charcoal-gray polo, stone trousers and two ways to finish the look.</p>
+    <fieldset class="knit-options"><legend>New looks</legend>
+      <button type="button" data-mens-look="olive-weekend" aria-pressed="false">Olive weekend</button>
+      <button type="button" data-mens-look="navy-teak" aria-pressed="false">Navy + teak</button>
+      <button type="button" data-mens-look="indigo-moss" aria-pressed="false">Indigo + moss</button>
+      <button type="button" data-mens-look="grenadine" aria-pressed="false">After dark</button>
+    </fieldset>
+    <details class="knit-more" data-mens-more><summary>More sample looks</summary>
+    <fieldset class="knit-options knit-options-secondary"><legend>Winter outfits</legend>
+      <button type="button" data-mens-look="weekend-layers" aria-pressed="false">Weekend layers</button>
+      <button type="button" data-mens-look="city-tailoring" aria-pressed="false">City tailoring</button>
+      <button type="button" data-mens-look="oxford-edit" aria-pressed="false">Royal Oxford</button>
+    </fieldset>
+    <fieldset class="knit-options knit-options-secondary"><legend>Knit &amp; accessories</legend>
+      <button type="button" data-mens-look="original" aria-pressed="false">Original</button>
+      <button type="button" data-mens-look="knit" aria-pressed="false">Knit only</button>
+      <button type="button" data-mens-look="belt" aria-pressed="false">Belt only</button>
+      <button type="button" data-mens-look="pair" aria-pressed="true">Knit + woven belt</button>
+      <button type="button" data-mens-look="avery" aria-pressed="false">Knit + Avery sunglasses</button>
+    </fieldset>
+    </details>
+    <p class="fitting-personal-jump"><a href="#mens-photo">Try it on with your photo</a></p>
+  </div>
+  <figure class="knit-visual">
+    <img data-mens-image src="/assets/knit-model-pair.webp" width="561" height="701" alt="Fictional model wearing the gray polo and black woven belt">
+    <figcaption data-mens-caption aria-live="polite">Knit + woven belt · fictional model · AI styling sample</figcaption>
+    <p class="fine">A styling illustration, not a fit, sizing or color guarantee.</p>
+  </figure>
+  <div class="knit-details">
+    <div class="ai-shopping" data-ai-shopping hidden></div>
+  </div>
+  <section id="mens-photo" class="ai-form mens-photo" aria-labelledby="mens-photo-title">
+    <h3 id="mens-photo-title">Try it on with <em>your photo.</em></h3>
+    <p data-mens-photo-status role="status">Checking access to the private AI fitting pilot…</p>
+  <form class="ai-form mens-photo-grid" hidden>
+    <div class="mens-photo-controls">
+    <label class="mens-photo-look">Start with <select name="look" required></select></label>
+    <fieldset class="mens-pieces"><legend>Choose up to 3 pieces</legend>
+      <p class="fine">Swap a piece in a preset, or choose a single accessory and keep what you’re wearing.</p>
+      <div class="mens-piece-selects">
+        <label>Piece 1 <select data-mens-piece aria-label="AI piece 1"></select></label>
+        <label>Piece 2 <select data-mens-piece aria-label="AI piece 2"></select></label>
+        <label>Piece 3 <select data-mens-piece aria-label="AI piece 3"></select></label>
+      </div>
+      <p class="fine" role="status" data-mens-piece-status></p>
+    </fieldset>
+    <p class="fine mens-photo-privacy">Generating or updating sends your photo to OpenAI. Goodfind doesn’t save your original; it stays in this tab for updates.</p>
+    <details class="ai-privacy"><summary>Photo privacy details</summary>
+      <p>OpenAI receives your photo and the listing references. OpenAI does not use API data for training by default and may retain content in abuse-monitoring logs for up to 30 days, subject to exceptions. Goodfind saves the result on this device only if you use My Looks. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">OpenAI API data handling</a>.</p>
+    </details>
+    <p class="fine" data-ai-photo-tip>Choose a well-lit photo.</p>
+    <div class="mens-upload-line">
+    <label class="ai-step" data-ai-step="photo"><strong>1. Choose a photo</strong><small> JPG, PNG, or WebP</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <button type="button" class="mens-clear-photo" data-ai-clear-photo hidden>Remove photo</button>
+    </div>
+    <div class="ai-photo-feedback" data-ai-photo-feedback hidden><p role="status" data-ai-photo-check-status></p><a href="#listing-overlay" data-ai-photo-fallback hidden>Try in 2D instead</a></div>
+    <label class="ai-consent ai-step" data-ai-step="consent"><strong>2. Confirm permission</strong><br><input name="consent" type="checkbox" required> I have permission to use this photo and agree to send it to OpenAI for this preview.</label>
+    <div class="ai-step" data-ai-step="generate"><button type="submit" disabled>3. Generate AI preview</button></div>
+    <p class="fine" data-ai-next aria-live="polite"></p>
+    <p role="status" data-ai-status></p>
+    </div>
+    <div class="mens-photo-stage" aria-label="Personal styling preview">
+      <div class="ai-preview-loading" data-ai-loading hidden>
+        <span class="ai-preview-spinner" aria-hidden="true"></span>
+        <div><strong data-ai-loading-label>Creating your preview</strong><p>This can take a minute or two.</p></div>
+      </div>
+      <div class="mens-preview-empty" data-ai-placeholder>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m5.5 16 4.3-4.3 3.2 3.2 2.7-2.7 2.8 3.8"/><circle cx="15.8" cy="8.5" r="1"/></svg>
+        <strong>Your preview</strong>
+        <p>Choose your pieces and photo to see your look here.</p>
+      </div>
+    <figure hidden data-ai-result>
+      <div class="ai-tabs" role="group" aria-label="Compare your preview">
+        <button type="button" data-ai-result-view="edit" aria-pressed="true">AI preview</button>
+        <button type="button" data-ai-result-view="original" aria-pressed="false">Your original</button>
+        <button type="button" class="ai-adjust-toggle" data-ai-adjust aria-expanded="false" aria-controls="mens-preview-adjust">Adjust preview</button>
+      </div>
+      <div class="ai-adjust-panel" id="mens-preview-adjust" data-ai-adjust-panel hidden>
+        <label><strong>What should be closer to the original?</strong>
+          <select data-ai-adjust-reason>
+            <option value="proportions">My proportions changed</option>
+            <option value="likeness">My face, hair, or skin tone changed</option>
+            <option value="framing">My pose or framing changed</option>
+            <option value="item">The clothing or accessory looks wrong</option>
+          </select>
+        </label>
+        <p class="fine">Retry this look from your original photo, not the AI preview. This sends the original to OpenAI again and uses one preview attempt.</p>
+        <button type="button" data-ai-retry>Retry from original</button>
+        <p class="fine" data-ai-adjust-status role="status"></p>
+      </div>
+      <div class="ai-result-image"><img alt="Generated styling preview">
+        <button type="button" class="ai-zoom" data-ai-zoom aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M7.5 10.5h6m-3-3v6"/></svg> Zoom
+        </button>
+      </div>
+      <figcaption>AI styling preview · fit, color and length may differ</figcaption>
+      <p class="ai-result-actions"><a class="ai-download" data-ai-download hidden>Save generated photo</a>
+      <button type="button" data-ai-save-look hidden>Save to My Looks</button></p>
+      <p class="fine" data-ai-save-status role="status"></p>
+    </figure>
+    </div>
+    <section class="ai-preview-pieces" data-ai-preview-pieces hidden aria-labelledby="mens-preview-pieces-title">
+      <fieldset>
+        <legend id="mens-preview-pieces-title">Pieces in this preview</legend>
+        <p class="fine">Shop the pieces added to your photo.</p>
+        <div class="ai-preview-item-grid" data-ai-preview-items></div>
+      </fieldset>
+      <div class="ai-result-actions">
+        <button type="button" data-ai-bulk-add>Add all to cart</button>
+        <a class="ai-shop-cart-link" href="/cart#retailer-cart">View cart</a>
+      </div>
+      <p class="fine" data-ai-bulk-status role="status"></p>
+    </section>
+  </form>
+  </section>
+</section><section class="ai-fitting knit-fitting micas-fitting" id="micas-fitting" aria-labelledby="micas-fitting-title" hidden>
+  <div class="ai-copy knit-copy">
+    <p class="eyebrow">GOODFIND FITTING ROOM · WOMEN’S EDIT</p>
+    <h2 id="micas-fitting-title">The MICAS <em>edit.</em></h2>
+    <p data-micas-note></p>
+    <fieldset class="knit-options"><legend>Choose a look</legend><div class="micas-look-buttons" data-micas-looks></div></fieldset>
+    <p class="fitting-personal-jump"><a href="#micas-photo">Try it on with your photo</a></p>
+  </div>
+  <figure class="micas-visual">
+    <div class="ai-tabs" role="group" aria-label="MICAS styling view">
+      <button type="button" data-micas-view="model" aria-pressed="true">AI sample</button>
+      <button type="button" data-micas-view="products" aria-pressed="false">Product photos</button>
+    </div>
+    <img class="micas-model" data-micas-model width="408" height="512" alt="">
+    <div class="micas-board" data-micas-board hidden></div>
+    <figcaption data-micas-caption aria-live="polite"></figcaption>
+  </figure>
+  <div class="knit-details">
+    <div class="ai-shopping" data-ai-shopping hidden></div>
+    <details class="micas-wardrobe">
+      <summary>Browse all 27 MICAS pieces</summary>
+      <label>Category <select data-micas-wardrobe-filter aria-label="MICAS wardrobe category"></select></label>
+      <div class="micas-wardrobe-rack" data-micas-wardrobe-rack></div>
+    </details>
+  </div>
+  <section id="micas-photo" class="ai-form mens-photo" aria-labelledby="micas-photo-title">
+    <h3 id="micas-photo-title">Try it on with <em>your photo.</em></h3>
+    <p data-micas-access role="status">Checking access to the private AI fitting pilot…</p>
+  <form class="ai-form mens-photo-grid" hidden>
+    <div class="mens-photo-controls">
+    <label class="mens-photo-look">Start with <select name="look" required></select></label>
+    <fieldset class="mens-pieces"><legend>Choose up to 3 pieces</legend>
+      <p class="fine">Swap in any MICAS piece or try one accessory on its own. A dress replaces the top and bottom.</p>
+      <div class="mens-piece-selects">
+        <label>Piece 1 <select data-micas-piece aria-label="AI piece 1"></select></label>
+        <label>Piece 2 <select data-micas-piece aria-label="AI piece 2"></select></label>
+        <label>Piece 3 <select data-micas-piece aria-label="AI piece 3"></select></label>
+      </div>
+      <p class="fine" role="status" data-micas-piece-status></p>
+    </fieldset>
+    <p class="fine mens-photo-privacy">Generating or updating sends your photo to OpenAI. Goodfind doesn’t save your original; it stays in this tab for updates.</p>
+    <details class="ai-privacy"><summary>Photo privacy details</summary>
+      <p>OpenAI receives your photo and the listing references. OpenAI does not use API data for training by default and may retain content in abuse-monitoring logs for up to 30 days, subject to exceptions. Goodfind saves the result on this device only if you use My Looks. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">OpenAI API data handling</a>.</p>
+    </details>
+    <p class="fine" data-ai-photo-tip>Choose a well-lit photo.</p>
+    <div class="mens-upload-line">
+    <label class="ai-step" data-ai-step="photo"><strong>1. Choose a photo</strong><small> JPG, PNG, or WebP</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <button type="button" class="mens-clear-photo" data-ai-clear-photo hidden>Remove photo</button>
+    </div>
+    <div class="ai-photo-feedback" data-ai-photo-feedback hidden><p role="status" data-ai-photo-check-status></p><a href="#listing-overlay" data-ai-photo-fallback hidden>Try in 2D instead</a></div>
+    <label class="ai-consent ai-step" data-ai-step="consent"><strong>2. Confirm permission</strong><br><input name="consent" type="checkbox" required> I have permission to use this photo and agree to send it to OpenAI for this preview.</label>
+    <div class="ai-step" data-ai-step="generate"><button type="submit" disabled>3. Generate AI preview</button></div>
+    <p class="fine" data-ai-next aria-live="polite"></p>
+    <p role="status" data-ai-status></p>
+    </div>
+    <div class="mens-photo-stage" aria-label="Personal styling preview">
+      <div class="ai-preview-loading" data-ai-loading hidden>
+        <span class="ai-preview-spinner" aria-hidden="true"></span>
+        <div><strong data-ai-loading-label>Creating your preview</strong><p>This can take a minute or two.</p></div>
+      </div>
+      <div class="mens-preview-empty" data-ai-placeholder>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m5.5 16 4.3-4.3 3.2 3.2 2.7-2.7 2.8 3.8"/><circle cx="15.8" cy="8.5" r="1"/></svg>
+        <strong>Your preview</strong>
+        <p>Choose your pieces and photo to see your look here.</p>
+      </div>
+    <figure hidden data-ai-result>
+      <div class="ai-tabs" role="group" aria-label="Compare your preview">
+        <button type="button" data-ai-result-view="edit" aria-pressed="true">AI preview</button>
+        <button type="button" data-ai-result-view="original" aria-pressed="false">Your original</button>
+        <button type="button" class="ai-adjust-toggle" data-ai-adjust aria-expanded="false" aria-controls="micas-preview-adjust">Adjust preview</button>
+      </div>
+      <div class="ai-adjust-panel" id="micas-preview-adjust" data-ai-adjust-panel hidden>
+        <label><strong>What should be closer to the original?</strong>
+          <select data-ai-adjust-reason>
+            <option value="proportions">My proportions changed</option>
+            <option value="likeness">My face, hair, or skin tone changed</option>
+            <option value="framing">My pose or framing changed</option>
+            <option value="item">The clothing or accessory looks wrong</option>
+          </select>
+        </label>
+        <p class="fine">Retry this look from your original photo, not the AI preview. This sends the original to OpenAI again and uses one preview attempt.</p>
+        <button type="button" data-ai-retry>Retry from original</button>
+        <p class="fine" data-ai-adjust-status role="status"></p>
+      </div>
+      <div class="ai-result-image"><img alt="Generated styling preview">
+        <button type="button" class="ai-zoom" data-ai-zoom aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M7.5 10.5h6m-3-3v6"/></svg> Zoom
+        </button>
+      </div>
+      <figcaption>AI styling preview · fit, color and length may differ</figcaption>
+      <p class="ai-result-actions"><a class="ai-download" data-ai-download hidden>Save generated photo</a>
+      <button type="button" data-ai-save-look hidden>Save to My Looks</button></p>
+      <p class="fine" data-ai-save-status role="status"></p>
+    </figure>
+    </div>
+    <section class="ai-preview-pieces" data-ai-preview-pieces hidden aria-labelledby="micas-preview-pieces-title">
+      <fieldset>
+        <legend id="micas-preview-pieces-title">Pieces in this preview</legend>
+        <p class="fine">Shop the MICAS pieces added to your photo.</p>
+        <div class="ai-preview-item-grid" data-ai-preview-items></div>
+      </fieldset>
+      <div class="ai-result-actions">
+        <button type="button" data-ai-bulk-add>Add all to cart</button>
+        <a class="ai-shop-cart-link" href="/cart#retailer-cart">View cart</a>
+      </div>
+      <p class="fine" data-ai-bulk-status role="status"></p>
+    </section>
+  </form>
+  </section>
+</section><aside class="fitting-listing-context" id="fitting-listing-context" aria-label="Listing you came from" hidden><div><p><strong>From your listing:</strong> <span id="fitting-listing-name"></span></p><p>The separate color demo below uses a sample skirt, not this listing.</p></div><a id="fitting-listing-back">Back to listing</a></aside><section class="ai-fitting" id="ai-fitting" aria-labelledby="ai-fitting-title" hidden>
+  <div class="ai-copy">
+    <p class="eyebrow">THE FITTING ROOM · AI STYLING SAMPLE</p>
+    <h2 id="ai-fitting-title">See it <em>in hand.</em></h2>
+    <p data-ai-description>See the Fig BAGGU Crescent carried by its strap.</p>
+    <p class="fine" data-ai-details>AI styling sample, not a size or color guarantee.</p>
+    <div class="ai-choices" data-ai-choices hidden><p class="eyebrow">CHOOSE A LOOK</p>
+    <a href="/try-on.html?item=quince-black-kaia#ai-fitting" data-ai-choice="bag">Kaia only</a>
+    <a href="/try-on.html?item=quince-wine-silk-skirt#ai-fitting" data-ai-choice="skirt">Skirt only</a>
+    <a href="/try-on.html?item=quince-black-kaia&amp;look=skirt-kaia#ai-fitting" data-ai-choice="look">Skirt + Kaia</a></div>
+    <div class="ai-preview-links"><a href="#photo-check" class="ai-photo-check" data-photo-check-link>Check your photo</a></div>
+  </div>
+  <div class="ai-visual">
+    <fieldset class="ai-models"><legend>Sample model</legend><div class="ai-model-choices">
+      <label><input type="radio" name="ai-sample-model" value="0" checked> Model A</label>
+      <label><input type="radio" name="ai-sample-model" value="1"> Model B</label>
+    </div></fieldset>
+    <fieldset class="ai-models ai-shades" data-ai-shades hidden><legend>Sample skirt shade</legend><div class="ai-model-choices">
+      <label><input type="radio" name="ai-sample-color" value="0" checked> Oxblood</label>
+      <label><input type="radio" name="ai-sample-color" value="1"> Moss olive</label>
+    </div></fieldset>
+    <div class="ai-tabs" role="group" aria-label="Compare sample photos">
+      <button type="button" data-ai-view="edit" aria-pressed="true">AI sample</button>
+      <button type="button" data-ai-view="original" aria-pressed="false">Original</button>
+    </div>
+    <figure>
+      <img data-ai-image src="/assets/baggu-ai-handheld.webp" width="960" height="960" alt="AI-edited fictional model holding the Fig crescent bag by its strap" loading="lazy">
+      <figcaption data-ai-caption aria-live="polite">AI-edited example · fictional model</figcaption>
+    </figure>
+  </div>
+  <div class="ai-form ai-shopping" data-ai-shopping hidden></div>
+  <p class="ai-form" data-ai-sign-in hidden><a href="/signin-with-chatgpt?return_to=%2Ftry-on%3Fitem%3Dbaggu-fig-crescent-bag%23ai-fitting">Sign in with ChatGPT</a> to open the private AI fitting pilot. The sample and 2D preview don’t require sign-in.</p>
+  <form class="ai-form" hidden>
+    <h3>Generate from <em>your photo.</em></h3>
+    <p>When you choose Generate, Goodfind sends your photo to OpenAI to create the preview. Your original isn’t saved in Goodfind.</p>
+    <details class="ai-privacy"><summary>Photo privacy details</summary>
+      <p>OpenAI receives your photo and the listing references. OpenAI does not use API data for training by default and may retain content in abuse-monitoring logs for up to 30 days, subject to exceptions. Goodfind saves the result on this device only if you use My Looks. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">OpenAI API data handling</a>.</p>
+    </details>
+    <p class="fine" data-ai-photo-tip hidden>Use a well-lit head-to-toe photo with your waist and legs visible. Avoid long coats that cover the waistband.</p>
+    <label class="ai-step" data-ai-step="photo"><strong>1. Choose a photo</strong><small> JPG, PNG, or WebP</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <button type="button" data-ai-clear-photo hidden>Remove photo</button>
+    <div class="ai-photo-feedback" data-ai-photo-feedback hidden><p role="status" data-ai-photo-check-status></p><a href="#listing-overlay" data-ai-photo-fallback hidden>Try in 2D instead</a></div>
+    <label class="ai-consent ai-step" data-ai-step="consent"><strong>2. Confirm permission</strong><br><input name="consent" type="checkbox" required> I have permission to use this photo and agree to send it to OpenAI for this preview.</label>
+    <div class="ai-step" data-ai-step="generate"><button type="submit" disabled>3. Generate AI preview</button></div>
+    <p class="fine" data-ai-next aria-live="polite"></p>
+    <p role="status" data-ai-status></p>
+      <div class="ai-preview-loading" data-ai-loading hidden>
+        <span class="ai-preview-spinner" aria-hidden="true"></span>
+        <div><strong data-ai-loading-label>Creating your preview</strong><p>This can take a minute or two.</p></div>
+      </div>
+    <figure hidden data-ai-result>
+      <div class="ai-tabs" role="group" aria-label="Compare your preview">
+        <button type="button" data-ai-result-view="edit" aria-pressed="true">AI preview</button>
+        <button type="button" data-ai-result-view="original" aria-pressed="false">Your original</button>
+        <button type="button" class="ai-adjust-toggle" data-ai-adjust aria-expanded="false" aria-controls="classic-preview-adjust">Adjust preview</button>
+      </div>
+      <div class="ai-adjust-panel" id="classic-preview-adjust" data-ai-adjust-panel hidden>
+        <label><strong>What should be closer to the original?</strong>
+          <select data-ai-adjust-reason>
+            <option value="proportions">My proportions changed</option>
+            <option value="likeness">My face, hair, or skin tone changed</option>
+            <option value="framing">My pose or framing changed</option>
+            <option value="item">The clothing or accessory looks wrong</option>
+          </select>
+        </label>
+        <p class="fine">Retry this look from your original photo, not the AI preview. This sends the original to OpenAI again and uses one preview attempt.</p>
+        <button type="button" data-ai-retry>Retry from original</button>
+        <p class="fine" data-ai-adjust-status role="status"></p>
+      </div>
+      <div class="ai-result-image"><img alt="Generated styling preview">
+        <button type="button" class="ai-zoom" data-ai-zoom aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M7.5 10.5h6m-3-3v6"/></svg> Zoom
+        </button>
+      </div>
+      <figcaption>AI styling preview · fit, color and length may differ</figcaption>
+      <p class="ai-result-actions"><a class="ai-download" data-ai-download hidden>Save generated photo</a>
+      <button type="button" data-ai-save-look hidden>Save to My Looks</button></p>
+      <p class="fine" data-ai-save-status role="status"></p>
+    </figure>
+  </form>
+</section><section id="listing-overlay" aria-labelledby="listing-preview-title" hidden>
+  <details class="overlay-disclosure" id="listing-overlay-details">
+    <summary id="listing-preview-title"><span>Try in <em>2D</em></span><small>Browser-only preview</small></summary>
+    <div class="overlay-intro"><p>Place an item cutout over your photo to see how its color and shape go with your outfit. No AI or upload. This preview doesn’t predict fit or size.</p></div>
   <div class="overlay-layout">
     <div class="overlay-preview">
       <p data-stage-placeholder>Your photo preview will appear here.</p>
@@ -30,6 +362,7 @@
       <p class="fine">Use a well-lit photo. <a href="photo-guide.html">See examples</a>. Photos stay in this tab and aren’t uploaded or saved.</p>
       <p role="status" class="overlay-status" data-photo-status></p>
       <p class="eyebrow">2 · CHOOSE THE ITEM</p>
+      <label class="overlay-piece-choice" data-mens-2d hidden>Piece to try <select data-mens-cutout-choice aria-label="Piece to try"></select></label>
       <p class="overlay-source" role="status" data-item-source>No built-in cutout for this listing yet. Add a transparent PNG or WebP of the item to preview it.</p>
       <input type="file" accept="image/png,image/webp,.png,.webp" data-cutout hidden>
       <div class="overlay-actions">
@@ -51,5 +384,11 @@
       </fieldset>
     </div>
   </div>
+</details></section><section class="ai-fitting ai-outfits" id="my-outfits" aria-labelledby="my-outfits-title" hidden>
+  <div class="ai-copy"><p class="eyebrow">SAVED ON THIS DEVICE</p><h2 id="my-outfits-title">My <em>Looks.</em></h2>
+  <p>Only the previews you save appear here. Your original photos aren’t kept in this gallery.</p></div>
+  <p class="ai-looks-status" role="status" data-outfit-gallery-status></p>
+  <div class="ai-outfit-grid" data-outfit-gallery></div>
+  <button type="button" data-outfit-gallery-more hidden>Show all saved looks</button>
 </section><goodfind-try-on></goodfind-try-on><noscript>This fitting room mock-up needs JavaScript to switch models and colors.</noscript></main>
-<script src="/retailer-products.js?v=23" defer></script><script src="/catalog.js?v=13" defer></script><script src="/discovery.js" defer></script><script src="/overlay-sources.js?v=12" defer></script><script src="/fitting-entry.js?v=12" defer></script></body></html>
+<script src="/retailer-products.js?v=micas3" defer></script><script src="/catalog.js?v=micas1" defer></script><script src="/discovery.js" defer></script><script src="/overlay-sources.js?v=micas3" defer></script><script src="/fitting-entry.js?v=mens-parity1" defer></script></body></html>

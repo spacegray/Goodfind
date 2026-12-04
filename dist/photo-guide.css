@@ -17,7 +17,7 @@
 .guide-check,.guide-background{margin-top:clamp(16px,3.8vw,42px);padding:clamp(18px,3.5vw,42px);border:1px solid var(--line);border-radius:18px;background:var(--paper)}
 .guide-check ol{padding-left:1.3em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px;margin:0;line-height:1.55}
 .guide-check li::marker{color:var(--wine);font-weight:750}
-.guide-background{background:#f2e4e9}
+.guide-background{background:var(--gf-surface)}
 .guide-background p:not(.eyebrow){max-width:74ch;margin:0 0 14px}
 .guide-cta{background:var(--wine);color:white;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 15px;border-radius:8px;font-weight:750;text-decoration:none}
 .guide-cta:focus-visible{outline:2px solid var(--wine);outline-offset:3px}

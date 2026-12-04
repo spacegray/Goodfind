@@ -64,7 +64,7 @@ test('no success when the browser cannot write the credit deduction',async()=>{
   assert.equal(s.read().balance,20000);
 });
 test('public demo is discoverable and uses no payment or form fields',()=>{
-  assert.match(fs.readFileSync('dist/index.html','utf8'),/href="\/cart.html">Try the demo cart/);
+  assert.match(fs.readFileSync('dist/index.html','utf8'),/<footer>[\s\S]*href="\/cart.html">Demo cart/);
   assert.match(fs.readFileSync('dist/item.html','utf8'),/id="item-demo-entry"[^>]+hidden/);
   const page=fs.readFileSync('dist/cart.html','utf8');
   assert.match(page,/No charge was made and nothing will ship/);

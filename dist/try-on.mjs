@@ -1,4 +1,5 @@
-import { bindPhotoPicker } from './photo-picker.mjs';
+import {inspectPhoto,open2D} from './photo-preflight.mjs?v=1';
+import { bindPhotoPicker } from './photo-picker.mjs?v=2';
 const asset = new URL('./assets/try-on-models.webp', import.meta.url).href;
 export const models = Object.freeze([{ name:'Model A', description:'Straight build', y:0 },{ name:'Model B', description:'Curvy build', y:100 }]);
 export const colors = Object.freeze([{name:'Oxblood', hex:'#652637', x:50}, {name:'Moss olive', hex:'#515639', x:100}]);
@@ -43,6 +44,7 @@ const markup = `<section class="intro">
         <label><input type="radio" name="view" value="original"><span>Original + one color</span></label>
       </div></fieldset>
       <fieldset data-color-controls hidden><legend>Preview color</legend><div class="choices swatches">${colors.map((c,i)=>`<label><input type="radio" name="color" value="${i}" ${i===0?'checked':''}><span><i style="--swatch:${c.hex}" aria-hidden="true"></i>${c.name}</span></label>`).join('')}</div></fieldset>
+      <a class="sample-jump" data-sample-jump href="#ai-fitting" hidden>See this shade on the top model</a>
     </section>
     <section class="comparison" aria-label="Sample try-on previews">
       <p class="eyebrow">SAMPLE LOOKS · FICTIONAL MODELS</p>
@@ -57,7 +59,7 @@ const markup = `<section class="intro">
   <section class="photo-setup" id="photo-check" aria-labelledby="gf-photo-title">
     <div class="photo-copy">
       <p class="eyebrow">PRIVATE PHOTO CHECK</p>
-      <h2 id="gf-photo-title">Check your photo</h2>
+      <h2 id="gf-photo-title" tabindex="-1">Check your photo</h2>
       <p>See how your framing and lighting look in the preview. A well-lit, head-to-toe photo works best. <a href="photo-guide.html">See photo examples</a>.</p>
       <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" data-photo-pick hidden>
       <div class="photo-actions">
@@ -67,6 +69,7 @@ const markup = `<section class="intro">
       </div>
       <p class="fine" id="gf-photo-note">Up to 20 MB. Your photo stays in this browser tab and isn’t saved or sent. This framing check does not change your outfit.</p>
       <p class="photo-status" role="status" data-photo-status></p>
+      <a href="#listing-overlay" data-check-fallback hidden>Try in 2D instead</a>
     </div>
     <img class="personal-preview" data-photo alt="Preview of your selected photo" hidden>
   </section>
@@ -77,7 +80,7 @@ if (typeof customElements!=='undefined' && !customElements.get('goodfind-try-on'
       if (this.shadowRoot) return;
       const root=this.attachShadow({mode:'open'});
       const sheet = document.createElement('link');
-      sheet.rel='stylesheet'; sheet.href=new URL('./try-on.css',import.meta.url).href;
+      sheet.rel='stylesheet'; sheet.href=new URL('./try-on.css?v=49',import.meta.url).href;
       const wrapper = document.createElement('div'); wrapper.innerHTML=markup;
       root.append(sheet,wrapper);
       const lookup=(s)=>root.querySelector(s);
@@ -115,9 +118,74 @@ if (typeof customElements!=='undefined' && !customElements.get('goodfind-try-on'
         const message=m.name+': '+view.filter(v=>v.visible).map(v=>v.label).join(' and ')+'.';
         if(status.textContent!==message) status.textContent=message;
       };
-      this.clearPhoto=bindPhotoPicker(lookup('.photo-setup'));
-      lookup('.studio').addEventListener('change',update); update();
+      const fallback=lookup('[data-check-fallback]');
+      const status=lookup('[data-photo-status]');
+      let checkVersion=0;
+      const canTry2D=()=>{const section=document.querySelector('#listing-overlay');return section&&!section.hidden;};
+      const resetCheck=()=>{checkVersion++;fallback.hidden=true;};
+      fallback.addEventListener('click',open2D);
+      const clearPhoto=bindPhotoPicker(lookup('.photo-setup'),undefined,undefined,{
+        opening:resetCheck,cleared:resetCheck,
+        invalid(){resetCheck();fallback.hidden=!canTry2D();},
+        async ready(file){
+          const version=++checkVersion;
+          status.textContent='Checking size and lighting on this device…';
+          const check=await inspectPhoto(file);
+          if(version!==checkVersion)return;
+          status.textContent=check.ok?'Basic check passed. Use the preview to check framing. Nothing was uploaded.':check.text;
+          fallback.hidden=check.ok||!canTry2D();
+        }
+      });
+      this.clearPhoto=()=>{resetCheck();clearPhoto();};
+      const jumpPhotoCheck=()=>{
+        lookup('#photo-check').scrollIntoView({block:'start'});
+        lookup('#gf-photo-title').focus({preventScroll:true});
+      };
+      this.onPhotoCheckLink=event=>{
+        if(!event.target.closest?.('[data-photo-check-link]'))return;
+        event.preventDefault();
+        if(location.hash!=='#photo-check')history.pushState(null,'','#photo-check');
+        jumpPhotoCheck();
+      };
+      this.onPhotoCheckHash=()=>{if(location.hash==='#photo-check')jumpPhotoCheck();};
+      document.addEventListener('click',this.onPhotoCheckLink);
+      addEventListener('hashchange',this.onPhotoCheckHash);
+      if(location.hash==='#photo-check')requestAnimationFrame(this.onPhotoCheckHash);
+      this.receiveSample=e=>{
+        const value=e.detail?.model;
+        if(value!==0&&value!==1)return;
+        const radio=lookup('input[name=model][value="'+value+'"]');
+        if(!radio.checked){radio.checked=true;update();}
+      };
+      document.addEventListener('goodfind:sample-model',this.receiveSample);
+      const jump=lookup('[data-sample-jump]');
+      this.receiveColor=e=>{
+        const value=e.detail?.color;
+        if(value!==0&&value!==1)return;
+        const radio=lookup('input[name=color][value="'+value+'"]');
+        if(!radio.checked){radio.checked=true;update();}
+        const top=document.querySelector('#ai-fitting [data-ai-shades]');
+        if(top&&!top.hidden)jump.hidden=false;
+      };
+      document.addEventListener('goodfind:sample-color',this.receiveColor);
+      const sendShade=event=>{
+        if(event.target.matches('input[name=color]'))document.dispatchEvent(new CustomEvent('goodfind:sample-color',{detail:{color:Number(event.target.value)}}));
+      };
+      const studio=lookup('.studio');
+      // A click on a swatch that's already selected should still restore the top AI sample.
+      studio.addEventListener('click',sendShade);
+      studio.addEventListener('change',event=>{
+        update();
+        sendShade(event);
+        if(event.target.matches('input[name=model]'))document.dispatchEvent(new CustomEvent('goodfind:sample-model',{detail:{model:Number(event.target.value)}}));
+      });update();
     }
-    disconnectedCallback(){this.clearPhoto?.();}
+    disconnectedCallback(){
+      this.clearPhoto?.();
+      if(this.receiveColor)document.removeEventListener('goodfind:sample-color',this.receiveColor);
+      if(this.receiveSample)document.removeEventListener('goodfind:sample-model',this.receiveSample);
+      if(this.onPhotoCheckLink)document.removeEventListener('click',this.onPhotoCheckLink);
+      if(this.onPhotoCheckHash)removeEventListener('hashchange',this.onPhotoCheckHash);
+    }
   });
 }

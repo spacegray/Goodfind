@@ -1,5 +1,6 @@
 import {bindPhotoPicker,MAX_PHOTO_BYTES} from './photo-picker.mjs';
-import {defaults,limits,placement,makeCutout} from './overlay-image.mjs';
+import {defaults,limits,placement,makeCutout} from './overlay-image.mjs?v=micas2';
+const usesEditSample=id=>/^quince-(winter|edit)-/.test(id??'');
 const root=document.querySelector('#listing-overlay');
 if(root){
   const q=s=>root.querySelector(s);
@@ -8,7 +9,7 @@ if(root){
     controls=q('[data-placement]'), original=q('[data-show-original]'), itemStatus=q('[data-item-source]'),
     cutoutPicker=q('[data-cutout]'), pickCutout=q('[data-cutout-trigger]'),
     reset=q('[data-reset]');
-  const sampleUrl=new URL('./assets/overlay-sample.png',import.meta.url).href;
+  const sampleUrl=root.dataset.samplePhoto??(usesEditSample(root.dataset.defaultItem)?'/assets/winter-base.webp':root.dataset.defaultItem?'/assets/knit-model-original.webp':new URL('./assets/overlay-sample.webp',import.meta.url).href);
   let builtIn=null, custom=false, image=null, sourcePos=defaults, useSample=false, revision=0, style={...defaults};
   const apply=()=>{
     style=placement(style);
@@ -44,7 +45,7 @@ if(root){
   demo.addEventListener('click',()=>{
     if(!base.hidden)return; // do not silently replace a selected personal photo
     useSample=!useSample;
-    if(useSample)sample.src=sampleUrl;else sample.removeAttribute('src');
+    if(useSample)sample.src=usesEditSample(currentRetailerId)?'/assets/winter-base.webp':sampleUrl;else sample.removeAttribute('src');
     original.checked=false;update();
     status.textContent=useSample?'Sample photo selected. Choose your own whenever you’re ready.':'Sample photo removed.';
   });
@@ -52,7 +53,7 @@ if(root){
     if(!builtIn)return;
     custom=false; ++revision;pickCutout.textContent='Choose item cutout';
     q('[data-switch-source]').hidden=true;
-    changeImage(builtIn.canvas,'Using the seller’s Fig bag photo.',builtIn.position);
+    changeImage(builtIn.canvas,builtIn.label||'Using the seller’s Fig bag photo.',builtIn.position);
     status.textContent='Seller photo restored.';
     pickCutout.focus();
   });
@@ -100,6 +101,32 @@ if(root){
   const id=new URLSearchParams(location.search).get('item');
   const listing=globalThis.GoodfindCatalog?.products.find(p=>p.id===id);
   const source=Object.hasOwn(globalThis.GoodfindOverlaySources||{},id)?GoodfindOverlaySources[id]:null;
+  let currentRetailerId=root.dataset.defaultItem;
+  async function setRetailerCutout(next){
+    const options=globalThis.GoodfindOverlaySources;
+    const cutout=Object.hasOwn(options??{},next)?options[next]:null;
+    if(!cutout?.cutout)return;
+    const product=globalThis.GoodfindCatalog?.products.find(p=>p.id===next);
+    if(!product)return;
+    currentRetailerId=next;
+    if(useSample)sample.src=root.dataset.samplePhoto??(usesEditSample(next)?'/assets/winter-base.webp':'/assets/knit-model-original.webp');
+    const generation=++revision;
+    custom=false;builtIn=null;
+    pickCutout.textContent='Choose item cutout';
+    q('[data-switch-source]').hidden=true;
+    changeImage(null,'Loading the retailer cutout…',cutout.position);
+    try{
+      const canvas=await makeCutout(cutout.cutout,cutout.mode??'transparent');
+      if(generation!==revision)return;
+      const label='Using a cutout from the retailer photo: '+product.title+'.';
+      builtIn={canvas,position:cutout.position,label};
+      changeImage(canvas,label,cutout.position);
+    }catch{
+      if(generation===revision)itemStatus.textContent='This cutout couldn’t load. You can still add your own transparent image.';
+    }
+  }
+  root.addEventListener('goodfind:overlay-item',e=>void setRetailerCutout(e.detail));
+  if(root.dataset.defaultItem)void setRetailerCutout(root.dataset.defaultItem);
   if(globalThis.GoodfindDiscovery?.tryOnUrl(listing) && source && listing.img?.split('?')[0]===source.photoPath){
     itemStatus.textContent='Loading the seller’s item photo…';
     try{

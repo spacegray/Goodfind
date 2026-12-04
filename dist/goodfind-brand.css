@@ -1,0 +1,2 @@
+/* Keep the existing logo hit area and header spacing at every breakpoint. */
+.logo img{display:block;width:114px;height:29px;object-fit:contain;object-position:left center}

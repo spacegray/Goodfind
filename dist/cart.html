@@ -1,15 +1,22 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Test the Goodfind cart and checkout with sample products and simulated credit."><title>Demo Cart | Goodfind</title><link rel="stylesheet" href="/style.css?v=13"><link rel="stylesheet" href="/demo-cart.css?v=14"><link rel="stylesheet" href="/mobile-polish.css?v=24"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Test the Goodfind cart and checkout with sample products and simulated credit."><title>Demo Cart | Goodfind</title><link rel="stylesheet" href="/style.css?v=49"><link rel="stylesheet" href="/demo-cart.css?v=14"><link rel="stylesheet" href="/mobile-polish.css?v=24">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/goodfind-icon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/goodfind-favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/goodfind-icon-180.png">
+<link rel="stylesheet" href="/goodfind-brand.css?v=27">
+<link rel="stylesheet" href="/palette.css?v=49">
+
+</head>
 <body class="cart-body">
 <a class="skip" href="#demo-cart-page">Skip to cart</a>
-<header><a class="logo" href="/" aria-label="Goodfind home">goodfind<span>✳</span></a><nav aria-label="Main navigation"><a href="/#sample-catalog">Discover</a><a href="/#saved">Saved</a></nav></header>
+<header><a class="logo" href="/" aria-label="Goodfind home"><img src="/assets/goodfind-logo.svg" width="114" height="29" alt=""></a><nav aria-label="Main navigation"><a href="/#sample-catalog">Discover</a><a href="/#saved">Saved</a></nav></header>
 <main class="wrap cart-page" id="demo-cart-page">
   <a class="cart-back" href="/#sample-catalog">Back to Closer Look</a>
   <section class="cart-hero" aria-labelledby="cart-title">
     <p class="eyebrow">GOODFIND · PORTFOLIO DEMO</p>
     <h1 id="cart-title" tabindex="-1">The demo <em>cart.</em></h1>
-    <p>Start with <strong>$200 in demo credit</strong> and see how checkout works. Only sample items can be added. No money, payment details, or shipping information is collected.</p>
+    <p>Start with <strong>$200 in demo credit</strong> and see how checkout works. Only sample items can use demo checkout. No money, payment details, or shipping information is collected.</p>
   </section>
   <p id="cart-status" class="cart-status" role="status"></p>
   <p id="cart-unavailable" role="alert" hidden>The demo cart needs browser storage. Checkout is disabled.</p>
@@ -36,7 +43,12 @@
     </section>
   </div>
   <noscript><p>Enable JavaScript to try demo checkout.</p></noscript>
-</main>
-<footer><div><a class="logo" href="/">goodfind<span>✳</span></a><p>Find your kind of good.</p></div><a href="/#sample-catalog">Closer Look</a></footer>
-<script src="/retailer-products.js?v=23" defer></script><script src="/catalog.js?v=13" defer></script><script src="/demo-cart.js?v=14" defer></script><script src="/demo-cart-ui.js?v=14" defer></script>
-</body></html>
+<section class="cart-box" id="retailer-cart" aria-labelledby="retailer-cart-title">
+  <h2 id="retailer-cart-title">Retailer items</h2>
+  <p>Items you’re considering. Visit each retailer to check availability or buy. These are separate from demo checkout and don’t use demo credit.</p>
+  <p data-retailer-cart-empty>No retailer items in your cart yet.</p>
+  <ul class="cart-list" data-retailer-cart-list></ul><p data-retailer-cart-status role="status"></p>
+</section></main>
+<footer><div><a class="logo" href="/" aria-label="Goodfind home"><img src="/assets/goodfind-logo-light.svg" width="114" height="29" alt=""></a><p>Find your kind of good.</p></div><a href="/#sample-catalog">Closer Look</a></footer>
+<script src="/retailer-products.js?v=micas3" defer></script><script src="/catalog.js?v=micas1" defer></script><script src="/demo-cart.js?v=14" defer></script><script src="/demo-cart-ui.js?v=14" defer></script>
+<script type="module" src="/fitting-actions.mjs?v=piece-icons1"></script></body></html>

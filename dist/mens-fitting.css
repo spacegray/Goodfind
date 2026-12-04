@@ -1,0 +1,99 @@
+.fitting-feature-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem}
+.knit-fitting{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy visual" "pieces visual" "personal personal";grid-template-rows:max-content auto auto;row-gap:1.15rem}
+.knit-copy{grid-area:copy;min-width:0}.knit-visual{grid-area:visual;min-width:0}.knit-details{grid-area:pieces;min-width:0}
+.knit-fitting .knit-visual img{aspect-ratio:4/5;max-height:680px;object-fit:contain;background:#ddd3c5}
+.knit-visual .fine{margin:.55rem 0 0}
+.knit-options{border:0;padding:0;margin:1.1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem;min-width:0}
+.knit-options legend{font-weight:700;margin-bottom:.5rem;padding:0}
+.knit-options button{padding-inline:.75rem}
+.knit-more{margin:.5rem 0 0}
+.knit-more summary{min-height:44px;line-height:44px;width:fit-content;max-width:100%;font-weight:700;color:var(--gf-accent,#701d42);cursor:pointer}
+.knit-options-secondary{margin:.35rem 0 .7rem}
+.knit-options-secondary legend{font-size:.9rem}
+.knit-fitting .ai-shopping{margin:0;padding:.8rem .85rem;border:1px solid var(--gf-line);border-radius:14px;background:var(--gf-paper)}
+.knit-fitting .ai-shop-tile{grid-template-columns:minmax(0,1fr) auto;gap:.4rem .55rem;margin:.3rem 0}
+.knit-fitting .ai-shop-product{font-size:.9rem;line-height:1.24;gap:.45rem}
+.knit-fitting .ai-shop-thumb{width:44px;height:47px;flex-basis:44px;object-fit:contain}
+.knit-fitting .ai-shop-controls{gap:.3rem;justify-content:end}
+.knit-fitting .ai-shop-controls button{padding:.45rem .52rem;font-size:.82rem}
+goodfind-try-on[hidden]{display:none!important}
+
+.mens-photo{grid-area:personal;min-width:0;scroll-margin-top:1rem;margin-top:.45rem;padding-top:clamp(1.15rem,3vw,2.1rem)}
+.mens-photo h3{font:400 clamp(1.8rem,3.6vw,3.05rem)/1.07 Georgia,serif;letter-spacing:-.035em;margin:0 0 1rem}
+.mens-photo h3 em{color:#701d42}
+.mens-photo .mens-photo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.85rem,2.4vw,1.75rem);align-items:start;margin:0;padding:0;border:0}
+.mens-photo-controls,.mens-photo-stage{min-width:0}
+.mens-photo .mens-photo-look{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem .8rem;align-items:center;font-weight:700;margin:0 0 .85rem}
+.mens-photo select,.overlay-piece-choice select{width:100%;min-width:0;max-width:100%;min-height:44px;font:inherit;font-weight:400;border:1px solid var(--gf-line);border-radius:8px;background:var(--gf-paper);padding:.4rem .55rem}
+.mens-pieces{border:1px solid var(--gf-line);border-radius:12px;margin:.65rem 0;padding:.6rem .75rem .48rem;min-width:0}
+.mens-pieces legend{padding-inline:.3rem;font-weight:700}
+.mens-pieces p,.mens-photo-privacy{margin:.2rem 0 .48rem}
+.mens-piece-selects{display:grid;gap:.35rem;margin:.42rem 0 .52rem}
+.mens-photo .mens-piece-selects label{display:grid;grid-template-columns:3.65rem minmax(0,1fr);align-items:center;gap:.25rem .4rem;min-width:0;margin:0;font-weight:700;font-size:.88rem}
+.mens-upload-line{display:flex;align-items:center;gap:.3rem .65rem;flex-wrap:wrap}
+.mens-photo .mens-upload-line .ai-step{flex:1 1 15rem;min-width:0;margin:.4rem 0}
+.mens-photo .mens-clear-photo{background:transparent;color:inherit;min-height:44px;border:0;text-decoration:underline;text-underline-offset:.18em;font-size:.88rem;padding:.35rem .4rem}
+.mens-photo [data-ai-photo-tip],.mens-photo .ai-consent{margin:.65rem 0 .5rem}
+.mens-photo [data-ai-next],.mens-photo [data-ai-status]{margin:.4rem 0 0}
+.mens-photo [data-ai-next]:empty,.mens-photo [data-ai-status]:empty{display:none}
+.mens-photo-stage{border:1px solid var(--gf-line);border-radius:15px;background:var(--gf-paper);padding:clamp(.65rem,1.45vw,.95rem)}
+.mens-preview-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;min-height:clamp(15rem,36vw,30rem);padding:1rem;border:1px dashed var(--gf-line);border-radius:11px}
+.mens-preview-empty strong{font:400 1.65rem/1.15 Georgia,serif}
+.mens-preview-empty p{margin:0;max-width:29ch}
+.mens-photo .mens-photo-stage [data-ai-result]{max-width:none;margin:0}
+.mens-photo .ai-tabs{flex-wrap:wrap}
+.overlay-piece-choice:not([hidden]){display:grid;gap:.35rem;margin:.35rem 0 .55rem;font-weight:700}
+
+@media(max-width:960px){
+  .knit-fitting .ai-shop-tile{grid-template-columns:minmax(0,1fr)}
+  .knit-fitting .ai-shop-controls{justify-content:start}
+}
+@media(max-width:760px){
+  .knit-fitting{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "visual" "pieces" "personal";grid-template-rows:auto;gap:.85rem}
+  .knit-options{margin-top:.7rem}
+  .mens-photo .mens-photo-grid{grid-template-columns:minmax(0,1fr)}
+  .mens-preview-empty{min-height:10rem}
+}
+
+.micas-visual{grid-area:visual;min-width:0;margin:0}
+.micas-look-buttons{display:flex;flex-wrap:wrap;gap:.4rem}
+.micas-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;padding:.6rem;border:1px solid var(--gf-line);border-radius:14px;background:var(--gf-paper)}
+.micas-board a{display:flex;flex-direction:column;gap:.45rem;min-width:0;color:inherit;font-weight:700;font-size:.84rem;text-underline-offset:.18em}
+.micas-board img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#eee7dd;border-radius:7px}
+.micas-board span{padding:0 .18rem .25rem;overflow-wrap:anywhere}
+.micas-visual figcaption{padding:.55rem .25rem}
+@media(max-width:390px){.micas-board{gap:.32rem;padding:.42rem}.micas-board a{font-size:.78rem}}
+.micas-visual .ai-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.micas-visual .micas-model{display:block;object-fit:contain;width:100%;height:auto;max-height:630px;background:#e7dbce;border-radius:12px}
+.micas-visual [hidden]{display:none!important}
+
+.micas-wardrobe{margin-top:.6rem;border:1px solid var(--gf-line);border-radius:12px;background:var(--gf-paper)}
+.micas-wardrobe summary{cursor:pointer;padding:.7rem .85rem;font-weight:700;color:#701d42;min-height:44px}
+.micas-wardrobe label{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;padding:.15rem .8rem .65rem;font-size:.9rem;font-weight:700}
+.micas-wardrobe select{flex:1;min-width:9rem;max-width:100%;min-height:44px;border:1px solid var(--gf-line);border-radius:7px;background:var(--gf-paper);font:inherit;color:inherit;padding:.35rem}
+.micas-wardrobe-rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;padding:0 .8rem .8rem}
+.micas-wardrobe-rack a{display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.micas-wardrobe-rack img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#eee7dd;border-radius:6px}
+.micas-board:has(>a:only-child){grid-template-columns:minmax(0,1fr);justify-items:center}
+.micas-board>a:only-child{width:min(100%,16rem)}
+/* Pick a look, see it styled, then shop its pieces. */
+:is(#micas-fitting,#mens-fitting){grid-template-areas:"copy visual" "pieces pieces" "personal personal";align-items:start;gap:clamp(1rem,2.5vw,2rem)}
+#micas-fitting .micas-look-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#micas-fitting .micas-look-buttons button{border-radius:9px;padding:.5rem .65rem;text-align:start;font-size:.9rem}
+:is(#micas-fitting,#mens-fitting) .fitting-personal-jump{margin:1rem 0 0}
+:is(#micas-fitting,#mens-fitting) .fitting-personal-jump a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .8rem;border:1px solid #511a37;border-radius:99px;background:#511a37;color:#fffaf6;font-weight:700;text-decoration:none}
+:is(#micas-fitting,#mens-fitting) .fitting-personal-jump a:hover{background:#baef63;color:#351a29}
+:is(#micas-fitting,#mens-fitting) .ai-shopping>section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.55rem}
+:is(#micas-fitting,#mens-fitting) .ai-shopping>section>.eyebrow{grid-column:1/-1}
+:is(#micas-fitting,#mens-fitting) .ai-shopping .ai-shop-tile{border:1px solid var(--gf-line);border-radius:10px;padding:.5rem;margin:0;grid-template-columns:minmax(0,1fr);gap:.25rem}
+:is(#micas-fitting,#mens-fitting) .ai-shopping .ai-shop-controls{justify-content:flex-end}
+:is(#micas-fitting,#mens-fitting) .ai-shopping>.ai-shop-cart-link{margin-top:.55rem}
+:is(#micas-fitting,#mens-fitting) .ai-shopping p[role=status]:empty{display:none}
+#micas-fitting .micas-wardrobe-rack{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+@media(max-width:760px){
+  :is(#micas-fitting,#mens-fitting){grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "visual" "pieces" "personal"}
+  :is(#micas-fitting,#mens-fitting) .ai-shopping .ai-shop-tile{grid-template-columns:minmax(0,1fr) auto}
+}
+
+#mens-fitting .knit-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#mens-fitting .knit-options button{border-radius:9px;padding:.5rem .65rem;text-align:start;font-size:.9rem}

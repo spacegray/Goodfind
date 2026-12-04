@@ -1,0 +1,55 @@
+/* The Fitting Room is the one promotional action above the fold. */
+.hero-fitting-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1rem}
+.hero-fitting-actions a{display:inline-flex;align-items:center;min-height:44px;color:#fff9f2;font-weight:700;text-underline-offset:.2em}
+.hero-fitting-actions .hero-fitting-primary{border-radius:999px;padding:.66rem 1.15rem;background:#baef63;color:#28191f;text-decoration:none}
+.hero-fitting-actions .hero-fitting-primary:hover{background:#d1ff86}
+.hero-fitting-actions a:focus-visible{outline:2px solid #fff9f2;outline-offset:4px}
+@media(min-width:801px){
+  .hero .hero-copy{padding-top:clamp(3rem,6vw,5.5rem);padding-bottom:clamp(2.6rem,5vw,4.8rem)}
+}
+@media(max-width:800px){
+  .hero .search button{background:#541c2e;color:#fff9f2}
+  .hero .hero-fitting-actions{margin-top:.6rem}
+  .hero.wrap{min-height:clamp(420px,calc(100svh - 195px),690px)}
+}
+@media(max-width:400px){.hero-fitting-actions{gap:.15rem .8rem}.hero-fitting-actions a{font-size:.87rem}}
+/* Reuse the same two real entry points on the home page and in the studio. */
+.fitting-spotlight{display:grid;grid-template-columns:minmax(14rem,.9fr) minmax(0,1.6fr);align-items:center;gap:clamp(1.25rem,4vw,4rem);padding-block:clamp(2.2rem,5vw,4.8rem);border-bottom:1px solid #ddd1ca}
+.fitting-spotlight-copy .eyebrow,.fitting-hub-intro .eyebrow{margin:0 0 .65rem}
+.fitting-spotlight h2,.fitting-hub h2{margin:0;color:#271720;font:400 clamp(2.8rem,5.7vw,5.2rem)/.98 Georgia,serif;letter-spacing:-.059em}
+.fitting-spotlight h2 em,.fitting-hub h2 em{color:#75223e}
+.fitting-spotlight-copy>p:not(.eyebrow){max-width:33ch;line-height:1.5;margin:.8rem 0 0}
+.fitting-spotlight-copy .fitting-spotlight-note{font-size:.8rem;color:#635059}
+.fitting-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,1.6vw,1.15rem);min-width:0}
+.fitting-edit-card{display:flex;min-width:0;flex-direction:column;color:#3e1728;text-decoration:none;border:1px solid #d5c4ba;border-radius:14px;overflow:hidden;background:#fffaf5}
+.fitting-edit-card:focus-visible{outline:2px solid #75223e;outline-offset:4px}
+.fitting-edit-card:hover strong{text-decoration:underline;text-underline-offset:.15em}
+.fitting-edit-card img{display:block;width:100%;height:auto;aspect-ratio:1.12;object-fit:cover;object-position:50% 5%;background:#e3d4c5}
+.fitting-edit-label{display:grid;gap:.32rem;padding:.75rem clamp(.6rem,1.6vw,1.1rem)}
+.fitting-edit-kicker{font-size:.68rem;letter-spacing:.09em;line-height:1.35;font-weight:750}
+.fitting-edit-label strong{font:400 clamp(1.05rem,2vw,1.6rem)/1.14 Georgia,serif}
+.fitting-hub.ai-fitting{display:grid;grid-template-columns:1fr;gap:1.15rem;align-items:start}
+.fitting-hub.ai-fitting[hidden]{display:none}
+.fitting-hub-intro>p:not(.eyebrow){max-width:61ch;margin:.65rem 0 0}
+.fitting-hub .fitting-edit-grid{width:100%;max-width:54rem}
+.fitting-hub .fitting-edit-card img{aspect-ratio:1.15}
+.fitting-hub-classics{margin:0;font-size:.88rem;line-height:1.55}
+.fitting-hub-classics a{color:#701d42}
+@media(max-width:760px){
+  .fitting-spotlight{grid-template-columns:minmax(0,1fr);gap:1.1rem}
+  .fitting-spotlight h2 br{display:none}
+  .fitting-spotlight h2{font-size:clamp(2.5rem,8.4vw,4rem)}
+  .fitting-spotlight-copy>p:not(.eyebrow){max-width:53ch}
+  .fitting-edit-card img,.fitting-hub .fitting-edit-card img{aspect-ratio:4/5;object-fit:contain}
+}
+.saved-outfit-board{margin-top:1.3rem;border:1px solid #d5c4ba;border-radius:12px;background:#fffaf5;scroll-margin-top:1rem}
+.saved-outfit-board summary{display:list-item;cursor:pointer;padding:.9rem 1rem;color:#541c2e;font-weight:750;min-height:44px}
+.outfit-board-caption{margin-left:.55rem;color:#69535b;font-size:.84rem;font-weight:500}
+.saved-outfit-board .outfit-panel{padding:1rem;box-shadow:none;border:0;border-top:1px solid #e1d4ca;border-radius:0 0 12px 12px;background:transparent}
+.saved-outfit-board .outfit-panel h3{margin:0;font-size:1.21rem}
+.saved-outfit-board .outfit-panel a{color:#701d42}
+.saved-outfit-board .outfit-controls select{min-width:0}
+.saved-outfit-board .outfit-panel>button{margin-bottom:.3rem}
+.footer-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem}
+.footer-tools a{color:inherit;text-underline-offset:.15em}
+@media(max-width:440px){.outfit-board-caption{display:block;margin-left:1rem;margin-top:.15rem}}

@@ -4,10 +4,10 @@ const fs = require('node:fs');
 const {execFileSync} = require('node:child_process');
 const data = require('../catalog/retailer-edit.json');
 const html = fs.readFileSync('dist/index.html','utf8');
-test('curated catalog builds deterministically and has 41 real product links',()=>{
+test('curated catalog builds deterministically and has 89 real product links',()=>{
   execFileSync(process.execPath,['scripts/build-retailer-edit.cjs','--check']);
   const items=data.groups.flatMap(group=>group.items);
-  assert.equal(items.length,41);
+  assert.equal(items.length,89);
   assert.equal(new Set(items.map(row=>row.url)).size,items.length);
   assert.equal(items.filter(row=>row.store==='Etsy').length,2);
   for(const item of items){

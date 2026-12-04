@@ -4,7 +4,7 @@ import {extname, join} from 'node:path';
 import {gzipSync} from 'node:zlib';
 
 // Keep serving the established static site from the Worker; no third-party asset host or install required.
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
 const assets=Object.create(null);
 function collect(dir,base=''){
   for(const file of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
@@ -21,7 +21,7 @@ function collect(dir,base=''){
 collect('dist');
 if(!assets['/index.html'])throw Error('Missing index page');
 const assetModule='const assets='+JSON.stringify(assets)+';\n';
-const sources=['server/shopping-search.mjs','server/discovered-products.mjs'];
+const sources=['server/shopping-search.mjs','server/discovered-products.mjs','dist/mens-custom-items.mjs','dist/micas-studio-data.mjs','server/ai-fitting.mjs'];
 const api=sources.map(file=>readFileSync(file,'utf8').replace(/^import .*;\n/gm,'').replace(/^export /gm,'')).join('\n');
 const worker=readFileSync('worker/index.mjs','utf8').replace(/^import .*;\n/gm,'');
 const bundle=assetModule+api+'\n'+worker;

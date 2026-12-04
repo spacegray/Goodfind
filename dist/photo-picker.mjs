@@ -52,8 +52,9 @@ export function bindPhotoPicker(section, urls=URL, decode=async url=>{
     cancelPending();
     pick.value='';
     const error=validatePhoto(file);
-    if(error){status.textContent=error+(active?' Your previous photo is still shown.':'');return;}
+    if(error){status.textContent=error+(active?' Your previous photo is still shown.':'');events.invalid?.(error);return;}
     status.textContent='Opening photo…';
+    events.opening?.();
     let url;
     try{
       url=urls.createObjectURL(file);
@@ -67,11 +68,12 @@ export function bindPhotoPicker(section, urls=URL, decode=async url=>{
       photo.hidden=false;
       syncControls();
       status.textContent='Preview ready. Nothing was uploaded.';
-      events.ready?.();
+      events.ready?.(file);
     }catch{
       if(selection!==revision) return;
       cancelPending();
       status.textContent='This photo could not open here. If it’s HEIC, try a JPEG copy.'+(active?' Your previous photo is still shown.':'');
+      events.invalid?.(status.textContent);
     }
   });
   return clear;

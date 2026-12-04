@@ -1,0 +1,8 @@
+/* Shared storefront neutrals. Burgundy and citrus remain interaction accents. */
+:root {
+  --gf-canvas: #f8f6f1;
+  --gf-wash: #ece8e0;
+  --gf-surface: #f0ede7;
+  --gf-paper: #fffdfa;
+  --gf-line: #d6cfc4;
+}

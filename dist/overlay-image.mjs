@@ -12,6 +12,18 @@ export function bounds(pixels,width,height,mode) {
     const i=4*(y*width+x);
     const a=pixels[i+3];
     if(a<16)sourceClear++;
+    if(mode==='micas-studio'||mode==='micas-eyewear'){
+      // Applied exclusively to the ten known product-only MICAS studio references.
+      const r=pixels[i],g=pixels[i+1],b=pixels[i+2],light=Math.min(r,g,b);
+      const chroma=Math.max(r,g,b)-light;
+      const mask=Math.max(Math.min(1,Math.max(0,(chroma-7)/12)),Math.min(1,Math.max(0,(215-light)/28)));
+      pixels[i+3]=Math.round(a*mask);
+    }
+    if(mode==='micas-knit'){
+      // The exact white mock-neck reference has a darker neutral background.
+      const light=Math.min(pixels[i],pixels[i+1],pixels[i+2]);
+      pixels[i+3]=Math.round(a*Math.min(1,Math.max(0,(light-198)/24)));
+    }
     if(mode==='fig-studio'){
       const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
       const light=Math.min(r,g,b);
@@ -25,7 +37,7 @@ export function bounds(pixels,width,height,mode) {
     else{pixels[i+3]=0;clear++;}
   }
   const total=width*height;
-  if(!opaque||!clear|| (mode==='fig-studio'&&(opaque/total<.04||opaque/total>.65||left===0||top===0||right===width-1||bottom===height-1)))return null;
+  if(!opaque||!clear|| ((mode==='fig-studio'||mode.startsWith('micas-'))&&(opaque/total<(mode==='micas-eyewear'?.004:mode.startsWith('micas-')?.014:.04)||opaque/total>.65||left===0||top===0||right===width-1||bottom===height-1)))return null;
   if(mode==='transparent' && sourceClear/total<.01)return null;
   return {left,top,width:right-left+1,height:bottom-top+1};
 }
