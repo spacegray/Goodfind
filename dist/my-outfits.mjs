@@ -1,4 +1,12 @@
 import {mensSavedPhotos} from './mens-photo-options.mjs?v=2';
+import {MICAS_CUSTOM_ID,selectedMicasPieces} from './micas-studio-data.mjs?v=4';
+import {CUSTOM_MENS_ID,selectedMensPieces} from './mens-custom-items.mjs?v=1';
+const savedKey=key=>typeof key==='string'&&/^[0-9a-f-]{36}$/.test(key);
+const studioLook=look=>look===MICAS_CUSTOM_ID||look===CUSTOM_MENS_ID;
+export function normalizedSavedPieces(look,pieces){
+  const rows=look===MICAS_CUSTOM_ID?selectedMicasPieces(pieces):look===CUSTOM_MENS_ID?selectedMensPieces(pieces):null;
+  return rows?.map(row=>row.id)??null;
+}
 const storageName='goodfind-my-outfits-v1', storeName='outfits';
 export const outfitLimit=25;
 export const lookItems=Object.freeze({
@@ -9,11 +17,13 @@ export const lookItems=Object.freeze({
   'baggu-fig-crescent-bag':Object.freeze({name:'BAGGU Fig Crescent',query:'item=baggu-fig-crescent-bag'}),
   'quince-skirt-kaia-look':Object.freeze({name:'Quince silk skirt + black Kaia',query:'item=quince-black-kaia&look=skirt-kaia'})
 });
-export function outfitRecord({key,look,photo,filename,createdAt=Date.now()}){
+export function outfitRecord({key,look,photo,filename,createdAt=Date.now(),pieces}){
   if(!Object.hasOwn(lookItems,look)||!(photo instanceof Blob)||photo.type!=='image/jpeg'||!photo.size||photo.size>12_000_000||
-    typeof key!=='string'||!/^[0-9a-f-]{36}$/.test(key)||
+    !savedKey(key)||
     typeof filename!=='string'||!/^[a-zA-Z0-9_]+_fitting_studio\.jpg$/.test(filename))throw new Error('This preview can’t be saved.');
-  return {key,look,photo,filename,createdAt};
+  const ids=normalizedSavedPieces(look,pieces);
+  if(studioLook(look)&&pieces!=null&&!ids)throw new Error('This look contains unsupported pieces.');
+  return {key,look,photo,filename,createdAt,...(ids?{pieces:ids}:{})};
 }
 function openDb(){
   return new Promise((resolve,reject)=>{
@@ -52,6 +62,21 @@ export async function saveLocalOutfit(opts){
   globalThis.dispatchEvent?.(new Event('goodfind:looks-saved'));
 }
 export const listLocalOutfits=()=>transaction('readonly',(store,done)=>{const q=store.getAll();q.onsuccess=()=>done(q.result.sort((a,b)=>b.createdAt-a.createdAt));});
+export async function reopenSavedPieces(look,key){
+  if(!studioLook(look)||!savedKey(key))return null;
+  try{
+    const row=await transaction('readonly',(store,done)=>{const q=store.get(key);q.onsuccess=()=>done(q.result);});
+    return row?.look===look?normalizedSavedPieces(look,row.pieces):null;
+  }catch{return null;}
+}
+export function outfitEditLink(row){
+  if(!Object.hasOwn(lookItems,row.look))return null;
+  const info=lookItems[row.look],params=new URLSearchParams(info.query);
+  const custom=studioLook(row.look);
+  const usable=custom&&savedKey(row.key)&&!!normalizedSavedPieces(row.look,row.pieces);
+  if(usable)params.set('savedLook',row.key);
+  return {label:custom&&!usable?'Open studio':'Edit look',href:'/try-on.html?'+params+(info.anchor??'#ai-fitting')};
+}
 export const deleteLocalOutfit=key=>transaction('readwrite',(store,done)=>{store.delete(key);done(true);});
 const make=(tag,text)=>{const element=document.createElement(tag);if(text)element.textContent=text;return element;};
 export async function openMyOutfits(){
@@ -82,7 +107,7 @@ export async function openMyOutfits(){
         visible.forEach(row=>{
           const info=lookItems[row.look],card=make('article'),img=make('img'),actions=make('div');
           const url=URL.createObjectURL(row.photo);urls.push(url);img.src=url;img.alt='Saved AI preview: '+info.name;img.loading='lazy';
-          const edit=make('a','Edit look');edit.href='/try-on.html?'+info.query+(info.anchor??'#ai-fitting');
+          const target=outfitEditLink(row),edit=make('a',target.label);edit.href=target.href;
           const download=make('a','Download');download.href=url;download.download=row.filename;
           const del=make('button','Delete');del.type='button';del.setAttribute('aria-label','Delete saved '+info.name);
           del.addEventListener('click',async()=>{

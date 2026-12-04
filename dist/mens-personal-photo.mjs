@@ -1,5 +1,6 @@
+import {reopenSavedPieces} from './my-outfits.mjs?v=looks2';
 import {CUSTOM_MENS_ID,mensCustomPieces,mensPieceGroups,selectedMensPieces} from './mens-custom-items.mjs?v=1';
-import {connectPersonalPhotoForm} from './ai-fitting-ui.mjs?v=22';
+import {connectPersonalPhotoForm} from './ai-fitting-ui.mjs?v=23';
 
 export function connectMensPersonalPhoto(root,initialProduct,currentLook,looks){
   const region=root.querySelector('#mens-photo');
@@ -20,7 +21,9 @@ export function connectMensPersonalPhoto(root,initialProduct,currentLook,looks){
     }
   }
   const getPieces=()=>selectedMensPieces(choices.map(choice=>choice.value).filter(Boolean))?.map(piece=>piece.id)??[];
+  let draftRevision=0;
   function refresh(){
+    draftRevision++;
     const current=getPieces();
     for(const select of choices){
       const others=new Set(choices.filter(field=>field!==select).map(field=>mensCustomPieces[field.value]?.slot).filter(Boolean));
@@ -46,6 +49,7 @@ export function connectMensPersonalPhoto(root,initialProduct,currentLook,looks){
   sync(currentLook());
   control.addEventListener('change',()=>sync(control.value));
   choices.forEach(select=>select.addEventListener('change',()=>{control.value='custom';refresh();}));
+  const openingRevision=draftRevision;
   void (async()=>{
     let data;
     try{
@@ -53,6 +57,10 @@ export function connectMensPersonalPhoto(root,initialProduct,currentLook,looks){
       if(reply.ok)data=await reply.json();
     }catch{}
     if(data?.enabled){
+      const restored=await reopenSavedPieces(CUSTOM_MENS_ID,new URLSearchParams(location.search).get('savedLook'));
+      if(restored&&openingRevision===draftRevision){
+        control.value='custom';choices.forEach((field,i)=>{field.value=restored[i]??'';});refresh();
+      }
       status.hidden=true;
       connectPersonalPhotoForm(form,()=>CUSTOM_MENS_ID,{getPieces});
       return;

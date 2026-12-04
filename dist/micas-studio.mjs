@@ -1,6 +1,7 @@
+import {reopenSavedPieces} from './my-outfits.mjs?v=looks2';
 import {MICAS_CUSTOM_ID,micasGroups,micasPieces,micasLooks,initialMicasLook,selectedMicasPieces} from './micas-studio-data.mjs?v=4';
 import {mountFittingActions} from './fitting-actions.mjs?v=piece-icons1';
-import {connectPersonalPhotoForm} from './ai-fitting-ui.mjs?v=22';
+import {connectPersonalPhotoForm} from './ai-fitting-ui.mjs?v=23';
 
 export function connectMicas(root,id,requested){
   const q=s=>root.querySelector(s), form=q('form'), preset=form.elements.look;
@@ -32,7 +33,9 @@ export function connectMicas(root,id,requested){
     }
   }
   const getPieces=()=>selectedMicasPieces(fields.map(field=>field.value).filter(Boolean))?.map(piece=>piece.id)??[];
+  let draftRevision=0;
   function refresh(){
+    draftRevision++;
     const pieces=getPieces();
     for(const field of fields){
       const others=new Set(fields.filter(x=>x!==field).map(x=>micasPieces[x.value]?.slot));
@@ -115,8 +118,15 @@ export function connectMicas(root,id,requested){
   show(initialMicasLook(id,requested));
   root.hidden=false;
   const status=q('[data-micas-access]');
-  fetch('/api/ai-fitting?item='+MICAS_CUSTOM_ID,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
-    if(data?.enabled){status.hidden=true;connectPersonalPhotoForm(form,()=>MICAS_CUSTOM_ID,{getPieces});return;}
+  const openingRevision=draftRevision;
+  fetch('/api/ai-fitting?item='+MICAS_CUSTOM_ID,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(async data=>{
+    if(data?.enabled){
+      const restored=await reopenSavedPieces(MICAS_CUSTOM_ID,new URLSearchParams(location.search).get('savedLook'));
+      if(restored&&draftRevision===openingRevision){
+        preset.value='custom';fields.forEach((field,i)=>{field.value=restored[i]??'';});refresh();
+      }
+      status.hidden=true;connectPersonalPhotoForm(form,()=>MICAS_CUSTOM_ID,{getPieces});return;
+    }
     if(data?.signIn){
       const link=document.createElement('a');link.textContent='Sign in with ChatGPT';
       link.href='/signin-with-chatgpt?return_to='+encodeURIComponent('/try-on.html?item='+encodeURIComponent(id)+'#micas-photo');

@@ -1,6 +1,6 @@
 import {basicAiPhoto,inspectPhoto,open2D} from './photo-preflight.mjs?v=1';
 import {addFittingItems,fittingThumbnail,mountFittingActions} from './fitting-actions.mjs?v=piece-icons1';
-import {saveLocalOutfit} from './my-outfits.mjs?v=looks1';
+import {saveLocalOutfit} from './my-outfits.mjs?v=looks2';
 import {mensSavedPhotos} from './mens-photo-options.mjs?v=2';
 const bagViews=Object.freeze({
   edit:['/assets/baggu-ai-handheld.webp','AI-edited fictional model holding the Fig crescent bag by its strap','AI-edited example · fictional model'],
@@ -386,7 +386,7 @@ export function connectPersonalPhotoForm(form,getItem,{preflight=inspectPhoto,pr
     if(!generated||!saveKey||saveLook.disabled)return;
     const key=saveKey;saveLook.disabled=true;
     try{
-      await saveLocalOutfit({key,look:savedItem,photo:generated,filename:fittingDownloadName(savedItem)});
+      await saveLocalOutfit({key,look:savedItem,photo:generated,filename:fittingDownloadName(savedItem),pieces:lastRender?.pieces});
       if(key!==saveKey)return;
       const link=document.createElement('a');link.href=document.querySelector('#my-outfits:not([hidden])')?'#my-outfits':'/try-on#my-outfits';link.textContent='Open My Looks';
       saveStatus.replaceChildren(document.createTextNode('Saved on this device. '),link);

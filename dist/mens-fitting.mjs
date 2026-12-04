@@ -58,5 +58,5 @@ export function connectMensFitting(root,id,requested){
   show(initial);
   overlay.dataset.defaultItem=currentOverlay;
   root.hidden=false;
-  import('./mens-personal-photo.mjs?v=7').then(m=>{syncPersonalLook=m.connectMensPersonalPhoto(root,id,()=>selectedLook,looks);}).catch(()=>{root.querySelector('[data-mens-photo-status]').textContent='The AI preview could not load. You can still try the browser-only 2D preview.';});
+  import('./mens-personal-photo.mjs?v=8').then(m=>{syncPersonalLook=m.connectMensPersonalPhoto(root,id,()=>selectedLook,looks);}).catch(()=>{root.querySelector('[data-mens-photo-status]').textContent='The AI preview could not load. You can still try the browser-only 2D preview.';});
 }
