@@ -14,7 +14,7 @@ test('portrait and reduced chrome are mobile-only; core shortcuts remain reachab
   const css=get('mobile-polish.css'), home=get('index.html');
   assert.match(css,/@media \(max-width:800px\)[\s\S]*goodfind-editorial\.jpg/);
   assert.match(css,/\.hero \.popular[^{}]+\{display:none\}/);
-  assert.match(home,/class="mobile-discover-links[\s\S]+Fitting room[\s\S]+Demo cart/);
+  assert.match(home,/<a class="hero-fitting-primary" href="\/try-on.html">Try the Fitting Room/);
   assert.match(css,/\.page-jumps\[data-over-search\]/);
   for(const page of ['index','item','photo-guide','cart','try-on']) assert.match(get(page+'.html'),/mobile-polish\.css/);
 });

@@ -10,6 +10,12 @@
   if(params.get('from')==='gift'){
     const back=$('#item-back'), recipient=params.get('recipient');
     back.href=['men','women'].includes(recipient)?'/?recipient='+recipient+'#gifts':'/#gifts';
+    const shown=Number(params.get('shown'));
+    if(Number.isSafeInteger(shown)&&shown>4&&shown<=GoodfindCatalog.products.length){
+      const url=new URL(back.href);
+      url.searchParams.set('shown',shown);
+      back.href=url.pathname+url.search+url.hash;
+    }
     back.textContent='Back to Gift ideas';
   }
   if(!product){$('#item-missing').hidden=false;return;}
@@ -41,7 +47,11 @@
   const tryOn=GoodfindDiscovery.tryOnUrl(product);
   if(tryOn){
     const link=$('#item-try-on');link.href=tryOn;link.hidden=false;
-    if(product.img && globalThis.GoodfindOverlaySources?.[id]?.photoPath===product.img.split('?')[0]){
+    if(id==='quince-wine-silk-skirt'||id==='quince-black-kaia'){
+      set('try-note','See the AI styling sample. Live try-on is available in the private pilot.');
+    }else if(globalThis.GoodfindOverlaySources?.[id]?.cutout){
+      set('try-note','See the on-model styling sample or try a retailer cutout on your photo in private 2D.');
+    }else if(product.img && globalThis.GoodfindOverlaySources?.[id]?.photoPath===product.img.split('?')[0]){
       set('try-note','Place this exact item on your photo in a private 2D preview.');
     }
     $('#item-try-note').hidden=false;

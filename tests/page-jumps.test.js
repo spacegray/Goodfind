@@ -14,7 +14,7 @@ test('Next section always picks the first later section, never the current one o
 test('Page jumps target major home sections in order and exclude nested result panels',()=>{
   const html=fs.readFileSync('dist/index.html','utf8');
   assert.deepEqual([...html.matchAll(/<section[^>]*id="([^"]+)" data-page-stop/g)].map(m=>m[1]),
-    ['retailer-edit','gifts','sample-catalog','list','saved','outfits','thoughtfully']);
+    ['fitting-spotlight','retailer-edit','gifts','sample-catalog','list','saved','thoughtfully']);
   assert.match(html,/id="jump-top"/);
   assert.match(html,/id="jump-next"/);
 });

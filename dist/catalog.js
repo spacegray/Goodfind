@@ -44,7 +44,7 @@
     jackets:'jacket',trousers:'pants',trouser:'pants',jeans:'jean',tees:'tee',socks:'sock',panties:'panty',
     bags:'bag',purses:'bag',purse:'bag',totes:'tote',hoops:'hoop',earrings:'earring',pouches:'pouch',
     cleansers:'cleanser',serums:'serum',masks:'mask',pads:'pad',moisturizers:'moisturizer',
-    bowls:'bowl',mugs:'mug',vases:'vase',carafes:'carafe',towels:'towel',lamps:'lamp',
+    notebooks:'notebook',books:'book',cases:'case',puzzles:'puzzle',journals:'journal',wallets:'wallet',sleeves:'sleeve',organizers:'organizer',organiser:'organizer',organisers:'organizer',bowls:'bowl',mugs:'mug',vases:'vase',carafes:'carafe',towels:'towel',lamps:'lamp',
     grey:'gray',colour:'color',accessory:'accessories',household:'home',
   };
   const taxonomy={
@@ -65,6 +65,7 @@
     if(!terms.length)return String(query??'').trim()?[]:items.slice();
     return items.map((p,index)=>{
       const title=words(p.title);
+      if(terms.includes('leather')&&!terms.includes('faux')&&!terms.includes('vegan')&&/\b(?:faux|vegan|synthetic)\s+leather\b/.test(String(p.title).toLowerCase()))return null;
       const tags=words((p.tags||[]).join(' '));
       const detail=words(p.detail);
       const categorization=words([p.category,p.store].join(' '));

@@ -10,10 +10,10 @@ const run=(id, initialFavorites=[], entry='')=>{
   vm.runInContext(asset('retailer-products.js')+asset('catalog.js')+asset('discovery.js')+asset('overlay-sources.js')+asset('item.js'),context);
   return {catalog:context.GoodfindCatalog,node,fields,storage:()=>JSON.parse(raw)};
 };
-test('browse includes 41 actual listings plus safe legacy samples with unique photos',()=>{
+test('browse includes 89 actual listings plus safe legacy samples with unique photos',()=>{
   const {catalog}=run('unused');
   const items=catalog.browseProducts;
-  assert.equal(items.filter(x=>!x.sample).length,41);
+  assert.equal(items.filter(x=>!x.sample).length,89);
   assert.ok(items.length>=54);
   assert.equal(new Set(items.map(x=>x.img.split(/[?#]/)[0])).size,items.length);
   assert.equal(new Set(catalog.products.map(x=>x.id)).size,catalog.products.length);
@@ -63,7 +63,7 @@ test('wearable listings link to the Fitting Room and home listings do not',()=>{
   assert.equal(wearable.node('#item-try-note').hidden,false);
   assert.equal(run('etsy-hammered-brass-hoops').node('#item-try-on').hidden,false);
   assert.match(run('baggu-fig-crescent-bag').node('#item-try-note').textContent,/private 2D preview/);
-  assert.equal(wearable.node('#item-try-note').textContent,undefined);
+  assert.match(wearable.node('#item-try-note').textContent,/private pilot/);
   assert.equal(run('ikea-tokabo-table-lamp').node('#item-try-on').hidden,true);
   assert.equal(run('cerave-hydrating-cleanser').node('#item-try-on').hidden,true);
 });
@@ -75,10 +75,10 @@ test('recommendations are relevant, distinct, linked, and respond to existing fa
   assert.equal(new Set(picks).size,4);
   assert.equal(new Set(cards.map(c=>c.children[0].children[0].src.split(/[?#]/)[0])).size,4);
   assert.ok(!picks.some(href=>href.includes('quince-wine-silk-skirt')));
-  assert.ok(picks[0].includes('utility-jean')||picks[0].includes('wide-pants'));
+  assert.ok(picks[0].includes('utility-jean')||picks[0].includes('wide-pants')||/micas-(satin|suede-mini|denim-midi)/.test(picks[0]));
   const personalized=run('quince-wine-silk-skirt',['baggu-fig-crescent-bag','bogus','quince-wine-silk-skirt']);
   const newCards=personalized.node('#item-recommendations-grid').children.map(c=>c.children[0]);
-  assert.ok(newCards.some(c=>/baggu-(strawberry-tote|gingham-cloud-bag)/.test(c.href)&&c.children.at(-1).textContent==='Inspired by your favorites'));
+  assert.ok(newCards.some(c=>/baggu-(strawberry-tote|gingham-cloud-bag)|quince-black-kaia|micas-crossbody|micas-clutch/.test(c.href)&&c.children.at(-1).textContent==='Inspired by your favorites'));
   assert.ok(!newCards.some(c=>c.href.includes('baggu-fig-crescent-bag')));
   assert.match(personalized.node('#item-recommendations-note').textContent,/on this device/);
 });
@@ -118,4 +118,11 @@ test('new gift listings show the intended retailer and keep the recipient on the
   assert.equal(node('#item-seller').href,'https://bellroy.com/products/slim-sleeve-wallet');
   assert.equal(node('#item-back').href,'/?recipient=men#gifts');
   assert.match(node('#item-type').textContent,/RETAILER/);
+});
+
+test('the black Kaia has its own listing, exact retailer link, and try-on entry',()=>{
+  const {node}=run('quince-black-kaia');
+  assert.equal(node('#item-name').textContent,'Kaia Crossbody');
+  assert.equal(node('#item-try-on').href,'/try-on.html?item=quince-black-kaia');
+  assert.match(node('#item-seller').href,/color=black/);
 });

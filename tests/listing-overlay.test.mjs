@@ -14,7 +14,7 @@ test('exact seller asset is allowlisted and matches the catalog, not a generic b
  const context=vm.createContext({});
  for(const n of ['retailer-products.js','catalog.js','overlay-sources.js'])vm.runInContext(read(n),context);
  const list=context.GoodfindCatalog.products;
- assert.deepEqual(Object.keys(context.GoodfindOverlaySources),['baggu-fig-crescent-bag']);
+ assert.deepEqual(Object.keys(context.GoodfindOverlaySources).filter(id=>context.GoodfindOverlaySources[id].photoPath),['baggu-fig-crescent-bag']);
  const product=list.find(r=>r.id==='baggu-fig-crescent-bag');
  assert.equal(product.img.split('?')[0],context.GoodfindOverlaySources[product.id].photoPath);
  assert.match(product.detail,/Fig/);
@@ -40,7 +40,7 @@ test('invalid or extreme slider values cannot put the center off-canvas',()=>{
 });
 test('the private photo path has controls, keeps its input local, and does not offer AI fit',()=>{
  const html=read('try-on.html'), overlay=read('listing-overlay.mjs');
- assert.match(html,/id="listing-overlay"[\s\S]+?not an AI fitting or a size prediction/);
+ assert.match(html,/id="listing-overlay"[\s\S]+?doesn’t predict fit or size/);
  assert.match(html,/Photos stay in this tab and aren’t uploaded or saved/);
  assert.match(overlay,/URL.createObjectURL\(file\)/);
  assert.doesNotMatch(overlay,/\b(fetch|XMLHttpRequest|localStorage|sessionStorage)\b/);

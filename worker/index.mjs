@@ -1,3 +1,4 @@
+import {handleAiFitting} from '../server/ai-fitting.mjs';
 import {handleShoppingSearch} from '../server/shopping-search.mjs';
 import {handleDiscovered} from '../server/discovered-products.mjs';
 import {assets} from './assets.generated.mjs';
@@ -17,6 +18,10 @@ export default {
   async fetch(request,env){
     const url=new URL(request.url);
     const path=url.pathname;
+    if(path==='/api/ai-fitting'){
+      const loadReference=key=>{const asset=assets[key];return asset?new Blob([Uint8Array.from(atob(asset.base64),c=>c.charCodeAt(0))],{type:asset.type}):undefined;};
+      return handleAiFitting(request,env,{loadReference});
+    }
     if(path==='/api/discovered')return handleDiscovered(request,env);
     if(path===shoppingPath)return handleShoppingSearch(request,env);
     if(request.method!=='GET'&&request.method!=='HEAD')return plain(405,'Method not allowed',{Allow:'GET, HEAD'});
