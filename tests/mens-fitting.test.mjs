@@ -12,6 +12,7 @@ test('entry points start on the exact garment or accessory, with the mens pair o
   assert.equal(initialMensLook(avery), 'avery');
   assert.equal(initialMensLook(polo,'knit-belt'), 'pair');
   for(const look of Object.values(looks)){
+    if(look.productPhoto){assert.equal(file(look.productPhoto.slice(1)).subarray(8,12).toString(),'WEBP');continue;}
     assert.equal(file('assets/'+(look.image.startsWith('winter-')?look.image:'knit-model-'+look.image)+'.webp').subarray(8,12).toString(),'WEBP');
   }
 });
@@ -102,4 +103,34 @@ test('the men’s edit uses the shared My Looks gallery and crystal cue without 
  assert.match(file('ai-fitting.css').toString(),/:is\(#micas-photo,#mens-photo\) \[data-ai-step=photo\]::before[\s\S]*goodfind-prismatic\.webp/);
  const {length}=html.match(/href="#mens-photo"/g);
  assert.ok(length>=1);
+});
+
+test('individual menswear listings resolve to their products, cutouts, and outfit slots',async()=>{
+  const {mensCustomPieces,mensSingleIds,selectedMensPieces}=await import('../dist/mens-custom-items.mjs');
+  const incoming=mensSingleIds.filter(id=>id.includes('-studio-'));
+  const bySlot=slot=>incoming.filter(id=>mensCustomPieces[id].slot===slot);
+  const pants=bySlot('pants'),layers=bySlot('layer'),hats=bySlot('hat');
+  assert.deepEqual([pants.length,layers.length,hats.length],[5,7,4]);
+  assert.equal(mensSingleIds.filter(id=>id.startsWith('uniqlo-mens-')).length,3);
+  for(const id of mensSingleIds){
+    assert.deepEqual(looks[id].items,[id]);
+    assert.deepEqual(fittingItems(id),[id]);
+    const listing=ctx.GoodfindCatalog.products.find(product=>product.id===id);
+    assert.ok(listing&&!listing.sample);
+    assert.equal(ctx.GoodfindOverlaySources[id].cutout,looks[id].productPhoto);
+    assert.ok(file(looks[id].productPhoto.slice(1)).includes(Buffer.from('ALPH')));
+    if(incoming.includes(id))assert.equal(initialMensLook(id),id);
+  }
+  assert.equal(selectedMensPieces([pants[0],layers[0],hats[0]]).length,3);
+  for(const group of [pants,layers,hats])assert.equal(selectedMensPieces(group.slice(0,2)),null);
+});
+
+test('new lookbook presets open four different slots and all four retailer listings',async()=>{
+  const {selectedMensPieces}=await import('../dist/mens-custom-items.mjs');
+  for(const key of ['flight-club','navy-standard','steel-transit']){
+    const {items}=looks[key];
+    assert.equal(initialMensLook(items[0],key),key);
+    assert.equal(selectedMensPieces(items).length,4);
+    assert.ok(items.every(id=>fittingItems(id).includes(id)));
+  }
 });

@@ -1,0 +1,44 @@
+:root{--studio-ink:#21191c;--studio-alt:#624d57;--studio-link:#69223e;--studio-border:#bba9af;--studio-surface:#fffdfa;--studio-bg:#f8f6f1;--studio-wash:#ece8e0;--studio-action:#541c2e;--studio-on-action:#fff9f4;color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--studio-ink:#faf2ee;--studio-alt:#d6c3cd;--studio-link:#f2afc8;--studio-border:#796773;--studio-surface:#30282f;--studio-bg:#191619;--studio-wash:#252025;--studio-action:#64223e;--gf-canvas:var(--studio-bg);--gf-wash:var(--studio-wash);--gf-surface:var(--studio-wash);--gf-paper:var(--studio-surface);--gf-line:#63535d;--cream:var(--studio-bg);--ink:var(--studio-ink);--muted:var(--studio-alt);--line:var(--gf-line);--wine:var(--studio-link);--orange:var(--studio-link);--soft:var(--studio-wash)}
+.studio-tools,.studio-links{box-sizing:border-box;display:flex;align-items:center;gap:.5rem 1.25rem;flex-wrap:wrap;background:var(--studio-wash);color:var(--studio-ink);padding:.25rem max(5vw,calc((100% - 1320px)/2));font:600 .875rem/1.35 system-ui,sans-serif}
+.studio-tools{justify-content:space-between;border-block-end:1px solid var(--studio-border)}
+.studio-tools label{display:inline-flex;align-items:center;gap:.45rem}.studio-tools select{max-width:9em;padding:.25em .4em;font:inherit;color:var(--studio-ink);background:var(--studio-surface);border:1px solid var(--studio-border);border-radius:.4em;min-height:34px}
+.studio-tools a,.studio-links a{color:inherit;text-underline-offset:.23em;padding-block:.45em}.studio-links{padding-block:1rem;justify-content:center}
+.studio-page{margin:0;background:var(--studio-bg);color:var(--studio-ink);font:1rem/1.65 system-ui,sans-serif}
+.studio-page *{box-sizing:border-box}.studio-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:.85rem 5%;gap:.75rem}.studio-header img{display:block}.studio-header nav{display:flex;gap:1rem}.studio-header a,.studio-story a{color:var(--studio-link);text-underline-offset:.22em}
+.studio-story{max-width:68rem;margin:auto;padding:0 clamp(1rem,4vw,3rem) 4rem}.studio-story p,.studio-story li{max-width:70ch}.studio-story section{padding-block:clamp(1.25rem,3vw,2.6rem);border-top:1px solid var(--studio-border)}
+.story-title{padding:clamp(2.5rem,6vw,5rem) 0}.story-title p{font-size:.8rem;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--studio-link)}.studio-story h1,.studio-story h2,.type-sample{font:500 clamp(2.7rem,7.8vw,6.75rem)/1 Georgia,serif;letter-spacing:-.055em;margin:.2em 0}.studio-story h2{font-size:clamp(1.7rem,4vw,3rem)}.studio-story li{margin-block:.5em}.studio-story ol,.studio-story ul{padding-inline-start:1.4rem}
+.studio-story .studio-cta{display:inline-flex;padding:.7em 1.3em;border-radius:100px;background:var(--studio-action);color:var(--studio-on-action);font-weight:650;text-decoration:none}.studio-skip{position:absolute;left:1rem;top:-9rem}.studio-skip:focus{top:.4rem;background:var(--studio-surface);padding:.5em;z-index:5}
+.swatches,.persona-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:1rem}.swatches article,.persona-grid article{border:1px solid var(--studio-border);padding:1rem;border-radius:.75rem;background:var(--studio-surface)}.swatches article span{display:block;height:5rem;border:1px solid var(--studio-border);border-radius:.35rem}
+.swatches h3,.persona-grid h4{margin:.65rem 0 .3rem;font-size:1.1rem}.swatches p{margin:.4rem 0 0}.brand-photo{margin:1rem 0}.brand-photo img{width:100%;height:auto;border-radius:.75rem}.brand-photo figcaption{color:var(--studio-alt)}
+#demo-profiles{width:100%;max-width:50rem;padding-block:1rem}.persona-grid a{display:inline-block;line-height:1.4;padding-block:.5em}.persona-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+:root[data-theme=dark] body{color:var(--studio-ink);background-color:var(--studio-bg)}
+:root[data-theme=dark] :is(header,.benefits,.studio-tools,.shopping-account,.collections,.art-tag,.saved-outfit-board){background-color:var(--studio-wash);color:var(--studio-ink)}
+:root[data-theme=dark] .studio-header>a:first-child img{background:#f8f6f1;padding:4px;border-radius:4px;box-sizing:content-box}
+:root[data-theme=dark] :is(dialog,.sara-guide,.cart-box,.cart-receipt,.gift-card,.retailer-group,.list-card,.outfit-panel,.test-user,.control,.ai-fitting,.ai-form,.ai-adjust-panel,.ai-step,.ai-shopping,.ai-zoom-dialog,.ai-preview-loading,.ai-zoom-scroll,.ai-outfit-grid article,.knit-fitting,.micas-board,.list-web,.list-suggestion,.query-suggestion,.page-jumps,.fitting-edit-card,.browse-filter-selects,#browse-filters-panel,.item-photo-box,.related-photo,.outfit-chip,.ai-preview-item-grid>div,.capture,.feature){background-color:var(--studio-surface)!important;color:var(--studio-ink)!important;border-color:var(--studio-border)!important}
+:root[data-theme=dark] :is(main,dialog,.sara-guide,header,.benefits,.studio-story,.collections) :is(h1,h2,h3,h4,strong,p,li,dt,dd,legend,label,summary,figcaption,small,.product-meta,.related-meta,.gift-meta,.price,.outfit-chip,.retailer-item-copy span){color:var(--studio-ink)}
+:root[data-theme=dark] :is(.eyebrow,.tiny,.meta,.detail,.edition,.hint,.related-reason,.retailer-group-heading p,.related-meta,.item-notice,#results-label){color:var(--studio-alt)!important}
+:root[data-theme=dark] :is(main,dialog,header,.sara-guide) a:not(.studio-cta):not(.dark-btn):not(.fitting-edit-card):not(.sara-primary){color:var(--studio-link)}
+:root[data-theme=dark] :is(input:not([type=range]):not([type=radio]):not([type=checkbox]),textarea,select,button,.outline,.gift-terms button,.ai-form .ai-tabs button,.ai-zoom-tools button){background-color:var(--studio-surface)!important;color:var(--studio-ink)!important;border-color:var(--studio-border)!important}
+:root[data-theme=dark] :is(.dark-btn,.studio-cta,.hero-fitting-primary,button[type=submit],.search button){background:var(--studio-action)!important;color:var(--studio-on-action)!important}
+:root[data-theme=dark] :is(.active,button[aria-pressed=true],.sara-primary,.badge,.gift-filters button[aria-pressed=true]){color:#21191c!important;background:#baef63!important}
+:root[data-theme=dark] .hero h1 em,:root[data-theme=dark] .outfit-copy em{color:#baef63}
+:root[data-theme=dark] :is(.search,.list-controls,.sort select,.ai-adjust-panel,.gift-image,.related-card,.ai-choices>a,.ai-model-choices label){background-color:var(--studio-wash)!important;color:var(--studio-ink)}
+:root[data-theme=dark] :is(#micas-photo [data-ai-step=photo],.cart-summary,.knit-copy,.list-web,.item-summary){background:var(--studio-wash);color:var(--studio-ink)}
+:root[data-theme=dark] :is(.fitting-edit-label,.fitting-edit-label strong,.fitting-edit-kicker){color:white}
+:root[data-theme=dark] :is(.sara-guide,.studio-page) :focus-visible,.studio-tools :focus-visible,.studio-links :focus-visible{outline:3px solid #729c36;outline-offset:2px}
+@media(max-width:800px){.studio-tools{padding:.15rem max(.8rem,4%)}.studio-tools select,.studio-tools a,.studio-links a{min-height:44px;display:inline-flex;align-items:center}.studio-links{gap:.15rem 1rem}.studio-tools select{font-size:1rem}input[type=text],input[type=search],textarea,select{font-size:max(16px,1em)}.studio-story{overflow-wrap:break-word}.persona-grid article{padding:.75rem}.head-actions{flex-wrap:wrap}}
+@media(forced-colors:active){:is(.studio-cta,button,.swatches article span,.sara-guide){border:1px solid ButtonText}.tour-target{outline:3px solid Highlight!important}}
+
+:root[data-theme=dark] .sara-guide a:not(.sara-primary){background:var(--studio-surface);color:var(--studio-ink)}
+:root[data-theme=dark] input::placeholder,:root[data-theme=dark] textarea::placeholder{color:#c8b9c2;opacity:1}
+:root[data-theme=dark] .hero .hero-fitting-primary{background:#baef63!important;color:#21191c!important}
+#account.tour-target{padding:.85rem}
+@media(max-width:420px){.head-actions .profile{padding-inline:.6rem}.studio-tools{line-height:1.2}}
+
+#featured-fitting-title{font:500 clamp(2.45rem,6.5vw,5.4rem)/.99 Georgia,serif;letter-spacing:-.055em;margin:0}
+
+.studio-story .contact-draft{font:inherit;cursor:pointer}
+.studio-story .contact-draft:not(.studio-cta){padding:.4rem .8rem;margin-right:.5rem;border:1px solid var(--studio-border);border-radius:.5rem;color:var(--studio-link);background:var(--studio-surface)}
+.studio-story button.studio-cta{border:0;font-weight:650}
+.studio-story .contact-draft[hidden]{display:none}

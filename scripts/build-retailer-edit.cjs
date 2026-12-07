@@ -31,15 +31,15 @@ const productRows = [];
 for(let i=0;i<Math.max(...data.groups.map(group=>group.items.length));i++){
   for(const group of data.groups){
     if(!group.items[i])continue;
-    const {id,title,store,note,url,photo,photoLarge,photoAlt,keywords,description,spec}=group.items[i];
+    const {id,title,store,note,url,photo,photoLarge,photoAlt,keywords,description,spec,checked}=group.items[i];
     productRows.push({
   id,title,category:group.category,store,detail:note,link:url,img:photo,photoLarge,photoAlt,tags:keywords.split(/\s+/),
-  description,spec,checked:data.checked,sample:false,price:null,delivery:null,rating:null,badge:'Retailer find',
+  description,spec,checked:checked??data.checked,sample:false,price:null,delivery:null,rating:null,badge:'Retailer find',
     });
   }
 }
 const assets = 'dist/retailer-products.js';
-const generated = 'globalThis.GoodfindRetailerProducts = ' + JSON.stringify(productRows,null,2) + ';\n';
+const generated = 'globalThis.GoodfindRetailerProducts = ' + '[\n' + productRows.map(product=>JSON.stringify(product)).join(',\n') + '\n]' + ';\n';
 if(process.argv.includes('--check')){
   if(fs.readFileSync(assets,'utf8')!==generated) throw new Error('Retailer product data needs to be rebuilt');
 }else fs.writeFileSync(assets,generated);

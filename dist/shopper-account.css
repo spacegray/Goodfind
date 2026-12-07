@@ -1,0 +1,7 @@
+.shopping-account{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem;border-block:1px solid currentColor;padding:1rem 0;margin-bottom:2rem}
+.shopping-account p{margin:.3rem 0;max-width:62ch}
+.shopping-account h3{margin:0}
+.shopping-account a,.shopping-account button{font:inherit;font-weight:650}
+.shopping-account [hidden],#account-sync[hidden],#account-sync button[hidden]{display:none}
+#account-sync{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:1000;background:#471829;color:white;padding:.7rem 1rem;max-width:calc(100% - 2rem);width:max-content;font:500 1rem/1.4 system-ui;box-shadow:0 2px 12px #0003}
+#account-sync button{font:inherit;margin-left:.7rem;color:#27191c;background:#baef63;border:0;padding:.35rem .6rem}

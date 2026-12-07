@@ -1,6 +1,7 @@
+import {createPhotoViewer} from './photo-viewer.mjs?v=arrows';
 import {basicAiPhoto,inspectPhoto,open2D} from './photo-preflight.mjs?v=1';
-import {addFittingItems,fittingThumbnail,mountFittingActions} from './fitting-actions.mjs?v=piece-icons1';
-import {saveLocalOutfit} from './my-outfits.mjs?v=looks2';
+import {addFittingItems,fittingThumbnail,mountFittingActions} from './fitting-actions.mjs?v=mens-wardrobe2';
+import {saveLocalOutfit} from './my-outfits.mjs?v=micas4';
 import {mensSavedPhotos} from './mens-photo-options.mjs?v=2';
 const bagViews=Object.freeze({
   edit:['/assets/baggu-ai-handheld.webp','AI-edited fictional model holding the Fig crescent bag by its strap','AI-edited example · fictional model'],
@@ -181,6 +182,7 @@ export async function connectAiFitting(root,id,{preflight=inspectPhoto}={}){
     selectedView=button.dataset.aiView;repaint();
   }));
   if(isSkirt||selectedModel===1)repaint();
+  if(globalThis.GoodfindDemo)return;
   const response=await fetch('/api/ai-fitting?item='+encodeURIComponent(id),{cache:'no-store'}).catch(()=>null);
   const config=response?.ok?await response.json().catch(()=>null):null;
   if(config?.signIn)root.querySelector('[data-ai-sign-in]').hidden=false;
@@ -190,34 +192,11 @@ export async function connectAiFitting(root,id,{preflight=inspectPhoto}={}){
 
 function connectPreviewZoom(button,image){
   if(!button)return ()=>{};
-  const dialog=document.createElement('dialog');
-  dialog.className='ai-zoom-dialog';
-  dialog.setAttribute('aria-label','Photo detail');
-  dialog.innerHTML='<div class="ai-zoom-tools"><strong data-zoom-title></strong><button type="button" data-zoom-scale aria-pressed="false">2× zoom</button><button type="button" data-zoom-close autofocus>Close</button></div><div class="ai-zoom-scroll" tabindex="0" aria-label="Photo detail, scroll to pan"><img alt=""></div>';
-  const q=key=>dialog.querySelector(key);
-  const scale=q('[data-zoom-scale]'),scroll=q('.ai-zoom-scroll'),full=q('img');
-  const reset=()=>{
-    scale.setAttribute('aria-pressed','false');
-    full.style.width='';
-    scroll.scrollTo(0,0);
-  };
-  scale.addEventListener('click',()=>{
-    if(scale.getAttribute('aria-pressed')==='true'){reset();return;}
-    if(!full.complete||!full.naturalWidth)return;
-    const width=full.getBoundingClientRect().width;
-    full.style.width=Math.round(width*2)+'px';
-    scale.setAttribute('aria-pressed','true');
-    scroll.scrollTo((scroll.scrollWidth-scroll.clientWidth)/2,(scroll.scrollHeight-scroll.clientHeight)/2);
-  });
-  q('[data-zoom-close]').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{full.removeAttribute('src');reset();});
+  const viewer=createPhotoViewer();
   button.addEventListener('click',()=>{
-    if(!image.getAttribute('src')||dialog.open)return;
-    if(!dialog.isConnected)document.body.append(dialog);
-    reset();
-    full.src=image.src;full.alt=image.alt;q('[data-zoom-title]').textContent=image.alt;dialog.showModal();
+    if(image.getAttribute('src'))viewer.open([{src:image.src,label:image.alt}]);
   });
-  return ()=>{if(dialog.open)dialog.close();full.removeAttribute('src');};
+  return viewer.close;
 }
 function connectPreviewPieces(panel){
   if(!panel)return ()=>{};
@@ -237,7 +216,7 @@ function connectPreviewPieces(panel){
     if(locked||!chosen.length)return;
     locked=true;refresh();
     try{
-      const added=await addFittingItems(localStorage,chosen,navigator.locks);
+      const added=await addFittingItems(globalThis.GoodfindAccount?.storage??localStorage,chosen,navigator.locks);
       if(version===revision)status.textContent=added
         ?'Added '+added+(added===1?' piece':' pieces')+' to Retailer items in your cart. No purchase was made.'
         :'The selected pieces are already in your cart.';
@@ -386,7 +365,7 @@ export function connectPersonalPhotoForm(form,getItem,{preflight=inspectPhoto,pr
     if(!generated||!saveKey||saveLook.disabled)return;
     const key=saveKey;saveLook.disabled=true;
     try{
-      await saveLocalOutfit({key,look:savedItem,photo:generated,filename:fittingDownloadName(savedItem),pieces:lastRender?.pieces});
+      await saveLocalOutfit({key,look:savedItem,pieces:lastRender?.pieces,photo:generated,filename:fittingDownloadName(savedItem)});
       if(key!==saveKey)return;
       const link=document.createElement('a');link.href=document.querySelector('#my-outfits:not([hidden])')?'#my-outfits':'/try-on#my-outfits';link.textContent='Open My Looks';
       saveStatus.replaceChildren(document.createTextNode('Saved on this device. '),link);
@@ -410,12 +389,28 @@ export function connectPersonalPhotoForm(form,getItem,{preflight=inspectPhoto,pr
     try{
       const prepared=previous?.photo===photo?previous.prepared:await preparePhoto(photo);
       const body=new FormData();
-      body.set('item',renderItem);body.set('consent','photo-to-openai-v1');
+      body.set('item',renderItem);body.set('consent','photo-screen-and-preview-v2');
       if(chosen)body.set('pieces',JSON.stringify(chosen));
       if(correction)body.set('correction',correction);
       body.set('photo',prepared.jpg,'person.jpg');body.set('framing',prepared.framing);
       const render=await fetch('/api/ai-fitting',{method:'POST',body,cache:'no-store'});
-      if(!render.ok){const info=await render.json().catch(()=>null);throw new Error(info?.error||'AI preview couldn’t finish.');}
+      if(!render.ok){
+        const info=await render.json().catch(()=>null);
+        if(info?.code==='photo_declined'||info?.code==='screening_unavailable'){
+          if(info.code==='photo_declined'){
+            clear();
+            checkedFile=undefined;checkResult=undefined;lastPieces=null;finished=false;
+            photoField.value='';consentBox.checked=false;
+          }
+          const feedbackTarget=info.code==='photo_declined'?status:notice;
+          feedbackTarget.textContent=info.error+' ';
+          const contact=document.createElement('a');
+          contact.href='/about#contact';contact.textContent='Think this is an error? Contact the developer.';
+          feedbackTarget.append(contact);
+          return;
+        }
+        throw new Error(info?.error||'AI preview couldn’t finish.');
+      }
       if(render.headers.get('Content-Type')!=='image/jpeg')throw new Error('No preview was returned.');
       const completed=await render.blob();
       clear();

@@ -4,6 +4,10 @@
   const id=params.get('id');
   const product=GoodfindCatalog.products.find(row=>row.id===id);
   const $=sel=>document.querySelector(sel);
+  const pair=params.get('pair');
+  if(pair && /^[a-z0-9-]+(?:,[a-z0-9-]+){0,11}$/.test(pair) && pair.length<1000){
+    const back=$('#item-back');back.href='/?pair='+encodeURIComponent(pair)+'#sample-catalog';back.textContent='Back to pairing ideas';
+  }
   if(params.get('from')==='edit'){
     const back=$('#item-back');back.href='/#retailer-edit';back.textContent='Back to Good things to discover';
   }
@@ -56,9 +60,10 @@
     }
     $('#item-try-note').hidden=false;
   }
+  const shoppingStorage=globalThis.GoodfindAccount?.storage ?? localStorage;
   const key='goodfind-v1';
   const load=()=>{
-    try{const saved=JSON.parse(localStorage.getItem(key)||'null');return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{};}catch{return {};}
+    try{const saved=JSON.parse(shoppingStorage.getItem(key)||'null');return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{};}catch{return {};}
   };
   const button=$('#item-save');
   function renderRecommendations(favorites){
@@ -66,7 +71,7 @@
     const panel=$('#item-recommendations');
     panel.hidden=!visible.length;
     $('#item-recommendations-note').textContent=visible.some(row=>row.reason==='favorites')
-      ? 'Similar finds and a pick inspired by your favorites on this device.'
+      ? (globalThis.GoodfindAccount?.signedIn?'Similar finds and a pick inspired by your account favorites.':'Similar finds and a pick inspired by your favorites on this device.')
       : 'Similar finds from the Goodfind catalog.';
     const make=(tag,className,text)=>{
       const node=document.createElement(tag); if(className)node.className=className;
@@ -101,9 +106,9 @@
       const active=favorites.includes(product.id);
       current.favorites=active?favorites.filter(x=>x!==product.id):[...favorites,product.id];
       if(active&&Array.isArray(current.collections))current.collections=current.collections.map(c=>Array.isArray(c?.items)?{...c,items:c.items.filter(x=>x!==product.id)}:c);
-      localStorage.setItem(key,JSON.stringify(current));
+      shoppingStorage.setItem(key,JSON.stringify(current));
       renderFavorite();
-      set('status',active?'Removed from favorites.':'Saved to favorites on this device.');
+      set('status',active?'Removed from favorites.':'Added to favorites.');
     }catch{set('status','Could not save. Check browser storage settings.');}
   });
   renderFavorite();

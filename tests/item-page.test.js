@@ -7,13 +7,13 @@ const run=(id, initialFavorites=[], entry='')=>{
   const node=sel=>{if(!elements.has(sel))elements.set(sel,{children:[],append(...children){this.children.push(...children);},replaceChildren(...children){this.children=children;},hidden:true,attrs:{},addEventListener(name,fn){fields[sel+name]=fn;},setAttribute(k,v){this.attrs[k]=v;},getAttribute(k){return this[k]??this.attrs[k]??null;}});return elements.get(sel);};
   let raw=JSON.stringify({list:[{text:'test'}],favorites:initialFavorites,collections:[{items:['everlane-utility-jean']}]});
   const context=vm.createContext({URLSearchParams,window:{location:{search:'?id='+encodeURIComponent(id)+entry},addEventListener(name,fn){listeners[name]=fn;}},document:{querySelector:node,createElement:()=>node("create-"+elements.size),title:''},localStorage:{getItem:()=>raw,setItem:(k,v)=>{assert.equal(k,'goodfind-v1');raw=v;}}});
-  vm.runInContext(asset('retailer-products.js')+asset('catalog.js')+asset('discovery.js')+asset('overlay-sources.js')+asset('item.js'),context);
+  vm.runInContext(asset('retailer-products.js')+asset('product-search.js')+asset('catalog.js')+asset('discovery.js')+asset('overlay-sources.js')+asset('item.js'),context);
   return {catalog:context.GoodfindCatalog,node,fields,storage:()=>JSON.parse(raw)};
 };
-test('browse includes 89 actual listings plus safe legacy samples with unique photos',()=>{
+test('browse includes 143 actual listings plus safe legacy samples with unique photos',()=>{
   const {catalog}=run('unused');
   const items=catalog.browseProducts;
-  assert.equal(items.filter(x=>!x.sample).length,89);
+  assert.equal(items.filter(x=>!x.sample).length,143);
   assert.ok(items.length>=54);
   assert.equal(new Set(items.map(x=>x.img.split(/[?#]/)[0])).size,items.length);
   assert.equal(new Set(catalog.products.map(x=>x.id)).size,catalog.products.length);
@@ -85,7 +85,7 @@ test('recommendations are relevant, distinct, linked, and respond to existing fa
 test('listing context in the Fitting Room is limited to known wearable catalog items',()=>{
   const runEntry=id=>{
     const elements={};
-    vm.runInNewContext(asset('retailer-products.js')+asset('catalog.js')+asset('discovery.js')+asset('fitting-entry.js'),{
+    vm.runInNewContext(asset('retailer-products.js')+asset('product-search.js')+asset('catalog.js')+asset('discovery.js')+asset('fitting-entry.js'),{
       URLSearchParams, location:{search:'?item='+encodeURIComponent(id)},
       document:{getElementById:key=>elements[key]??=( {hidden:true} ),createElement:()=>({}),body:{append:node=>elements.module=node.src}},
     });

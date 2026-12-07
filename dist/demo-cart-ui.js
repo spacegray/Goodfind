@@ -2,7 +2,7 @@
 (() => {
   const model=GoodfindDemoCart;
   const items=model.catalog(GoodfindCatalog.products);
-  const store=model.createStore({storage:()=>localStorage,items,locks:navigator.locks,
+  const store=model.createStore({storage:()=>globalThis.GoodfindDemo?.storage??globalThis.GoodfindAccount?.storage??localStorage,items,locks:navigator.locks,
     notify:()=>window.dispatchEvent(new Event('goodfind-demo-cart-change'))});
   const $=(s)=>document.querySelector(s);
   const page=$('#demo-cart-page');

@@ -10,7 +10,9 @@ export function normalizeShopping(input){
   if(!Array.isArray(input))return [];
   const cards=new Map();
   for(const record of input.slice(0,60)){
-    const title=str(record?.title,280),link=https(record?.product_link)||https(record?.link);
+    const title=str(record?.title,280);
+    const links=[https(record?.product_link),https(record?.link)].filter(Boolean);
+    const link=links.find(value=>!['google.com','www.google.com'].includes(new URL(value).hostname))||links[0];
     if(!title||!link||cards.has(link))continue;
     cards.set(link,{title,link,image:https(record.thumbnail),store:str(record.source,140),price:str(record.price,80),delivery:str(record.delivery,160)});
     if(cards.size>=12)break;

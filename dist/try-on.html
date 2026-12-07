@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A Goodfind virtual fitting room prototype: two sample models, two colorways and optional styling guidance."><title>Goodfind | The Fitting Room</title><link rel="stylesheet" href="try-on.css?v=49"><script type="module" src="try-on.mjs?v=49"></script><link rel="stylesheet" href="/mobile-polish.css?v=24">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore curated looks, try a browser-only 2D preview, or compare pieces in Goodfind’s Fitting Room. Personal-photo generation is available in the private pilot."><title>Goodfind | The Fitting Room</title><link rel="stylesheet" href="try-on.css?v=49"><script type="module" src="try-on.mjs?v=49"></script><link rel="stylesheet" href="/mobile-polish.css?v=24">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/goodfind-icon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/goodfind-favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/goodfind-icon-180.png">
-<link rel="stylesheet" href="/ai-fitting.css?v=55">
+<link rel="stylesheet" href="/ai-fitting.css?v=micas4">
 <link rel="stylesheet" href="/palette.css?v=49">
-<link rel="stylesheet" href="/mens-fitting.css?v=parity1">
+<link rel="stylesheet" href="/mens-fitting.css?v=lookbook4">
 <link rel="stylesheet" href="/fitting-landing.css?v=2">
-</head>
+<link rel="stylesheet" href="/shopper-account.css"><script src="/shopper-account.js?v=scopedlooks"></script><meta name="color-scheme" content="light dark"><script src="/appearance.js?v=scopedlooks"></script><link rel="stylesheet" href="/studio.css?v=footer2"><link rel="canonical" href="https://goodfind.urbansafariwear.chatgpt.site/try-on"><meta property="og:type" content="website"><meta property="og:site_name" content="Goodfind"><meta property="og:title" content="Goodfind | The Fitting Room"><meta property="og:description" content="Explore curated looks, try a browser-only 2D preview, or compare pieces in Goodfind’s Fitting Room. Personal-photo generation is available in the private pilot."><meta property="og:url" content="https://goodfind.urbansafariwear.chatgpt.site/try-on"><meta property="og:image" content="https://goodfind.urbansafariwear.chatgpt.site/assets/goodfind-social-showcase.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/site-header.css"><script defer src="/site-header.js"></script></head>
 <body>
-<header class="top"><a href="./" class="wordmark" aria-label="Goodfind home">goodfind<span>.</span></a><nav class="fitting-nav" aria-label="Fitting room"><a href="/try-on.html" class="guide-nav">All looks</a> <a href="/try-on#my-outfits" class="guide-nav" data-my-looks-nav>My Looks</a> <a href="photo-guide.html" class="guide-nav">Photo guide</a></nav></header>
+<header class="gf-header"><a class="gf-brand" href="/" aria-label="Goodfind home"><img src="/assets/goodfind-logo.svg" width="114" height="29" alt=""></a><nav aria-label="Main navigation"><a href="/#sample-catalog">Discover</a><a class="nav-fitting" href="/try-on.html">Fitting Room</a><a class="head-saved" href="/#saved">Saved</a></nav><details class="gf-menu"><summary><span class="gf-bars" aria-hidden="true"></span>Menu</summary><div class="gf-menu-panel"><nav aria-label="More navigation"><div class="gf-menu-group"><a class="gf-mobile" href="/#sample-catalog">Discover</a><a class="gf-mobile" href="/try-on.html">Fitting Room</a><a href="/#gifts">Gift ideas</a><a href="/#list">My shopping list</a></div><div class="gf-menu-group"><a href="/try-on.html">All fitting room looks</a><a data-my-looks-nav href="/try-on#my-outfits">My Looks</a><a href="/photo-guide">Photo guide</a></div><div class="gf-menu-group"><a data-account-nav href="/#account">Account</a><a data-menu-session href="/signin-with-chatgpt?return_to=%2F%23account" target="_top">Log in</a><a href="/?panel=preferences#account">Shopping preferences</a><a href="/?panel=help#account">Help</a><a href="/about">About Goodfind</a></div></nav><label class="gf-theme">Theme <select data-site-theme aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></details></header>
 <main><section id="featured-fitting" class="ai-fitting fitting-hub" aria-labelledby="featured-fitting-title">
   <div class="fitting-hub-intro">
     <p class="eyebrow">GOODFIND FITTING ROOM</p>
-    <h2 id="featured-fitting-title">See it on. <em>Make it yours.</em></h2>
+    <h1 id="featured-fitting-title">See it on. <em>Make it yours.</em></h1>
     <p>Start with a curated outfit, or pick just one piece. See it styled on a model, then try it on your own photo if you have access to the AI pilot.</p>
   </div>
   <div class="fitting-edit-grid">
@@ -22,9 +22,9 @@
       <img src="/assets/micas-look-after-hours.webp" width="408" height="512" alt="" loading="lazy" decoding="async">
       <span class="fitting-edit-label"><span class="fitting-edit-kicker">MICAS WOMEN’S EDIT</span><strong>Burgundy after hours</strong></span>
     </a>
-    <a class="fitting-edit-card" href="/try-on.html?item=quince-edit-navy-canvas">
-      <img src="/assets/winter-navy-teak.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
-      <span class="fitting-edit-label"><span class="fitting-edit-kicker">QUINCE MEN’S EDIT</span><strong>Navy + teak</strong></span>
+    <a class="fitting-edit-card" data-featured-edit="mens" href="/try-on.html?item=quince-studio-leather-flight&amp;look=flight-club">
+      <img src="/assets/winter-flight-club.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+      <span class="fitting-edit-label"><span class="fitting-edit-kicker">QUINCE MEN’S EDIT</span><strong>Flight Club</strong></span>
     </a>
   </div>
   <p class="fitting-hub-classics">Also try <a href="/try-on.html?item=quince-black-kaia&amp;look=skirt-kaia">silk skirt + Kaia</a>, <a href="/try-on.html?item=quince-wine-silk-skirt">just the silk skirt</a>, <a href="/try-on.html?item=quince-black-kaia">just the Kaia</a>, <a href="/try-on.html?item=quince-dark-fossil-polo&amp;look=knit-belt">knit + woven belt</a>, or the <a href="/try-on.html?item=baggu-fig-crescent-bag">BAGGU Crescent</a>.</p>
@@ -34,12 +34,22 @@
     <h2 id="mens-fitting-title">The men’s <em>edit.</em></h2>
     <p data-mens-style-note>A soft charcoal-gray polo, stone trousers and two ways to finish the look.</p>
     <fieldset class="knit-options"><legend>New looks</legend>
+      <button type="button" data-mens-look="flight-club" aria-pressed="false">Flight Club</button>
+      <button type="button" data-mens-look="navy-standard" aria-pressed="false">Navy Standard</button>
+      <button type="button" data-mens-look="steel-transit" aria-pressed="false">Steel Transit</button>
+    </fieldset>
+    <div class="mens-garments">
+      <label>Pants<select data-garment-slot="pants"><option value="" disabled selected>Choose pants</option></select></label>
+      <label>Outerwear<select data-garment-slot="layer"><option value="" disabled selected>Choose a jacket or layer</option></select></label>
+      <label>Hats<select data-garment-slot="hat"><option value="" disabled selected>Choose a hat</option></select></label>
+    </div>
+    <details class="knit-more" data-mens-more><summary>More sample looks</summary>
+    <fieldset class="knit-options"><legend>Studio classics</legend>
       <button type="button" data-mens-look="olive-weekend" aria-pressed="false">Olive weekend</button>
       <button type="button" data-mens-look="navy-teak" aria-pressed="false">Navy + teak</button>
       <button type="button" data-mens-look="indigo-moss" aria-pressed="false">Indigo + moss</button>
       <button type="button" data-mens-look="grenadine" aria-pressed="false">After dark</button>
     </fieldset>
-    <details class="knit-more" data-mens-more><summary>More sample looks</summary>
     <fieldset class="knit-options knit-options-secondary"><legend>Winter outfits</legend>
       <button type="button" data-mens-look="weekend-layers" aria-pressed="false">Weekend layers</button>
       <button type="button" data-mens-look="city-tailoring" aria-pressed="false">City tailoring</button>
@@ -69,12 +79,13 @@
   <form class="ai-form mens-photo-grid" hidden>
     <div class="mens-photo-controls">
     <label class="mens-photo-look">Start with <select name="look" required></select></label>
-    <fieldset class="mens-pieces"><legend>Choose up to 3 pieces</legend>
+    <fieldset class="mens-pieces"><legend>Choose up to 4 pieces</legend>
       <p class="fine">Swap a piece in a preset, or choose a single accessory and keep what you’re wearing.</p>
       <div class="mens-piece-selects">
         <label>Piece 1 <select data-mens-piece aria-label="AI piece 1"></select></label>
         <label>Piece 2 <select data-mens-piece aria-label="AI piece 2"></select></label>
         <label>Piece 3 <select data-mens-piece aria-label="AI piece 3"></select></label>
+        <label>Piece 4 <select data-mens-piece aria-label="AI piece 4"></select></label>
       </div>
       <p class="fine" role="status" data-mens-piece-status></p>
     </fieldset>
@@ -88,7 +99,7 @@
     <button type="button" class="mens-clear-photo" data-ai-clear-photo hidden>Remove photo</button>
     </div>
     <div class="ai-photo-feedback" data-ai-photo-feedback hidden><p role="status" data-ai-photo-check-status></p><a href="#listing-overlay" data-ai-photo-fallback hidden>Try in 2D instead</a></div>
-    <label class="ai-consent ai-step" data-ai-step="consent"><strong>2. Confirm permission</strong><br><input name="consent" type="checkbox" required> I have permission to use this photo and agree to send it to OpenAI for this preview.</label>
+    <label class="ai-consent ai-step" data-ai-step="consent"><strong>2. Confirm permission</strong><br><input name="consent" type="checkbox" required> I have permission to use this photo and agree to send it to OpenAI for an automated safety check and styling preview.</label>
     <div class="ai-step" data-ai-step="generate"><button type="submit" disabled>3. Generate AI preview</button></div>
     <p class="fine" data-ai-next aria-live="polite"></p>
     <p role="status" data-ai-status></p>
@@ -136,7 +147,7 @@
     <section class="ai-preview-pieces" data-ai-preview-pieces hidden aria-labelledby="mens-preview-pieces-title">
       <fieldset>
         <legend id="mens-preview-pieces-title">Pieces in this preview</legend>
-        <p class="fine">Shop the pieces added to your photo.</p>
+        <p class="fine">Shop the MICAS pieces added to your photo.</p>
         <div class="ai-preview-item-grid" data-ai-preview-items></div>
       </fieldset>
       <div class="ai-result-actions">
@@ -153,7 +164,7 @@
     <h2 id="micas-fitting-title">The MICAS <em>edit.</em></h2>
     <p data-micas-note></p>
     <fieldset class="knit-options"><legend>Choose a look</legend><div class="micas-look-buttons" data-micas-looks></div></fieldset>
-    <p class="fitting-personal-jump"><a href="#micas-photo">Try it on with your photo</a></p>
+    <p class="micas-personal-jump"><a href="#micas-photo">Try it on with your photo</a></p>
   </div>
   <figure class="micas-visual">
     <div class="ai-tabs" role="group" aria-label="MICAS styling view">
@@ -178,12 +189,13 @@
   <form class="ai-form mens-photo-grid" hidden>
     <div class="mens-photo-controls">
     <label class="mens-photo-look">Start with <select name="look" required></select></label>
-    <fieldset class="mens-pieces"><legend>Choose up to 3 pieces</legend>
+    <fieldset class="mens-pieces"><legend>Choose up to 4 pieces</legend>
       <p class="fine">Swap in any MICAS piece or try one accessory on its own. A dress replaces the top and bottom.</p>
       <div class="mens-piece-selects">
         <label>Piece 1 <select data-micas-piece aria-label="AI piece 1"></select></label>
         <label>Piece 2 <select data-micas-piece aria-label="AI piece 2"></select></label>
         <label>Piece 3 <select data-micas-piece aria-label="AI piece 3"></select></label>
+        <label>Piece 4 <select data-micas-piece aria-label="AI piece 4"></select></label>
       </div>
       <p class="fine" role="status" data-micas-piece-status></p>
     </fieldset>
@@ -197,7 +209,7 @@
     <button type="button" class="mens-clear-photo" data-ai-clear-photo hidden>Remove photo</button>
     </div>
     <div class="ai-photo-feedback" data-ai-photo-feedback hidden><p role="status" data-ai-photo-check-status></p><a href="#listing-overlay" data-ai-photo-fallback hidden>Try in 2D instead</a></div>
-    <label class="ai-consent ai-step" data-ai-step="consent"><strong>2. Confirm permission</strong><br><input name="consent" type="checkbox" required> I have permission to use this photo and agree to send it to OpenAI for this preview.</label>
+    <label class="ai-consent ai-step" data-ai-step="consent"><strong>2. Confirm permission</strong><br><input name="consent" type="checkbox" required> I have permission to use this photo and agree to send it to OpenAI for an automated safety check and styling preview.</label>
     <div class="ai-step" data-ai-step="generate"><button type="submit" disabled>3. Generate AI preview</button></div>
     <p class="fine" data-ai-next aria-live="polite"></p>
     <p role="status" data-ai-status></p>
@@ -289,7 +301,7 @@
   <div class="ai-form ai-shopping" data-ai-shopping hidden></div>
   <p class="ai-form" data-ai-sign-in hidden><a href="/signin-with-chatgpt?return_to=%2Ftry-on%3Fitem%3Dbaggu-fig-crescent-bag%23ai-fitting">Sign in with ChatGPT</a> to open the private AI fitting pilot. The sample and 2D preview don’t require sign-in.</p>
   <form class="ai-form" hidden>
-    <h3>Generate from <em>your photo.</em></h3>
+    <h3>Try it on with <em>your photo.</em></h3>
     <p>When you choose Generate, Goodfind sends your photo to OpenAI to create the preview. Your original isn’t saved in Goodfind.</p>
     <details class="ai-privacy"><summary>Photo privacy details</summary>
       <p>OpenAI receives your photo and the listing references. OpenAI does not use API data for training by default and may retain content in abuse-monitoring logs for up to 30 days, subject to exceptions. Goodfind saves the result on this device only if you use My Looks. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">OpenAI API data handling</a>.</p>
@@ -298,7 +310,7 @@
     <label class="ai-step" data-ai-step="photo"><strong>1. Choose a photo</strong><small> JPG, PNG, or WebP</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
     <button type="button" data-ai-clear-photo hidden>Remove photo</button>
     <div class="ai-photo-feedback" data-ai-photo-feedback hidden><p role="status" data-ai-photo-check-status></p><a href="#listing-overlay" data-ai-photo-fallback hidden>Try in 2D instead</a></div>
-    <label class="ai-consent ai-step" data-ai-step="consent"><strong>2. Confirm permission</strong><br><input name="consent" type="checkbox" required> I have permission to use this photo and agree to send it to OpenAI for this preview.</label>
+    <label class="ai-consent ai-step" data-ai-step="consent"><strong>2. Confirm permission</strong><br><input name="consent" type="checkbox" required> I have permission to use this photo and agree to send it to OpenAI for an automated safety check and styling preview.</label>
     <div class="ai-step" data-ai-step="generate"><button type="submit" disabled>3. Generate AI preview</button></div>
     <p class="fine" data-ai-next aria-live="polite"></p>
     <p role="status" data-ai-status></p>
@@ -386,9 +398,10 @@
   </div>
 </details></section><section class="ai-fitting ai-outfits" id="my-outfits" aria-labelledby="my-outfits-title" hidden>
   <div class="ai-copy"><p class="eyebrow">SAVED ON THIS DEVICE</p><h2 id="my-outfits-title">My <em>Looks.</em></h2>
-  <p>Only the previews you save appear here. Your original photos aren’t kept in this gallery.</p></div>
+  <p>Sign in to see the looks you’ve saved to your account in this browser.</p></div>
   <p class="ai-looks-status" role="status" data-outfit-gallery-status></p>
-  <div class="ai-outfit-grid" data-outfit-gallery></div>
+  <button type="button" data-outfit-size aria-pressed="false" aria-controls="saved-look-grid" hidden>Expand View</button>
+  <div class="ai-outfit-grid" id="saved-look-grid" data-outfit-gallery></div>
   <button type="button" data-outfit-gallery-more hidden>Show all saved looks</button>
 </section><goodfind-try-on></goodfind-try-on><noscript>This fitting room mock-up needs JavaScript to switch models and colors.</noscript></main>
-<script src="/retailer-products.js?v=micas3" defer></script><script src="/catalog.js?v=micas1" defer></script><script src="/discovery.js" defer></script><script src="/overlay-sources.js?v=micas3" defer></script><script src="/fitting-entry.js?v=reopen-look1" defer></script></body></html>
+<script src="/retailer-products.js?v=studio4" defer></script><script src="/product-search.js?v=wardrobe6" defer></script><script src="/catalog.js?v=search3" defer></script><script src="/discovery.js" defer></script><script src="/overlay-sources.js?v=studio4" defer></script><script src="/fitting-entry.js?v=studio4" defer></script><nav class="studio-links" aria-label="Goodfind information"><a href="/about">About</a><a href="/brand-kit">Brand kit</a><a href="/about#contact">Contact Ayla</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/site-index">Site index</a></nav></body></html>

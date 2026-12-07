@@ -116,7 +116,7 @@
 #my-outfits .ai-outfit-grid h3{font-size:1rem;margin:.6rem 0 .25rem}
 #my-outfits .ai-outfit-actions{gap:.2rem .5rem;font-size:.82rem}
 #my-outfits [data-outfit-gallery-more]{margin-top:1rem}
-/* A quiet crystal accent for both clothing edits. */
+/* A quiet crystal accent for the MICAS upload card. */
 :is(#micas-photo,#mens-photo) [data-ai-step=photo]{
   isolation:isolate;overflow:hidden;background:#faf7f1;border-color:#d5c8bb
 }
@@ -137,3 +137,31 @@
 @media(prefers-reduced-motion:reduce){
   :is(#micas-photo,#mens-photo) [data-ai-step=photo][data-guide-sweep]::after{display:none}
 }
+
+#my-outfits .ai-look-open{display:block;position:relative;width:100%;border:0;padding:0;background:transparent;cursor:zoom-in;border-radius:10px}
+#my-outfits .ai-look-open img{display:block}
+#my-outfits .ai-look-open::after{content:"⤢";position:absolute;bottom:.4rem;right:.4rem;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#fffaf6;color:#511a37;font:1.2rem/1 system-ui}
+.ai-look-open:focus-visible,.ai-pair-link:focus-visible{outline:3px solid #70204c;outline-offset:3px}
+.ai-zoom-tools .ai-pair-link{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1rem;border-radius:100px;background:#511a37;color:#fffaf6;font-weight:700;text-decoration:none}
+.ai-zoom-dialog[open]{display:flex;flex-direction:column}
+.ai-zoom-scroll{min-height:0;overscroll-behavior:contain}
+@media(max-width:500px){.ai-zoom-tools strong{flex-basis:100%}.ai-zoom-tools{gap:.35rem}.ai-zoom-tools .ai-pair-link{padding-inline:.7rem}}
+#my-outfits .ai-outfit-grid{gap:clamp(1.15rem,2.4vw,2rem)}
+#my-outfits .ai-outfit-grid.large-looks{grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+#my-outfits [data-outfit-size]{margin:0 0 1rem}
+#my-outfits [data-outfit-size][aria-pressed=true]{background:var(--gf-ink);color:var(--gf-paper)}
+#my-outfits .look-thumbnail{display:block;width:100%;margin:0;padding:0;border:0;border-radius:10px;background:transparent;cursor:zoom-in}
+.look-thumbnail img{display:block}
+.ai-zoom-stage{position:relative;display:flex;flex-direction:column;min-height:0}
+.ai-zoom-stage [data-navigation]{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding-inline:clamp(.4rem,3vw,2rem);pointer-events:none}
+.ai-zoom-stage [data-navigation][hidden]{display:none}
+.ai-zoom-stage button{display:grid;place-items:center;width:46px;height:46px;padding:0;pointer-events:auto;border:1px solid #70425a;border-radius:50%;color:#391727;background:#fffaf6f2;box-shadow:0 2px 8px #26142033;cursor:pointer}
+.ai-zoom-stage button:hover,.ai-zoom-stage button:focus-visible{color:white;background:#511a37}
+.ai-zoom-stage button:focus-visible{outline:3px solid white;outline-offset:2px}
+.ai-zoom-stage svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-zoom-scroll img{cursor:zoom-in}
+.ai-zoom-scroll img[style*="width"]{cursor:zoom-out}
+.ai-zoom-dialog[open]{display:flex;flex-direction:column}
+.ai-zoom-dialog .ai-zoom-scroll{min-height:0}
+
+.ai-zoom-tools .ai-pair-link[hidden]{display:none}

@@ -36,46 +36,7 @@
   // Keep legacy IDs available in Saved, collections and existing looks. Only one card per image can enter the browse grid.
   const browseProducts=distinctBrowse(products);
   function itemUrl(id){return '/item.html?id='+encodeURIComponent(id);}
-  const stop=new Set(['a','an','and','of','the','for','with','size','set','pair','pairs','in','my','show','me','find','some','please','looking','womens','mens','women','men']);
-  const aliases={
-    shoes:'shoe',footwear:'shoe',sneakers:'sneaker',trainers:'sneaker',trainer:'sneaker',
-    flats:'flat',loafers:'loafer',pumps:'pump',heels:'heel',sandals:'sandal',boots:'boot',slippers:'slipper',
-    shirts:'shirt',blouses:'blouse',dresses:'dress',skirts:'skirt',sweaters:'sweater',tops:'top',
-    jackets:'jacket',trousers:'pants',trouser:'pants',jeans:'jean',tees:'tee',socks:'sock',panties:'panty',
-    bags:'bag',purses:'bag',purse:'bag',totes:'tote',hoops:'hoop',earrings:'earring',pouches:'pouch',
-    cleansers:'cleanser',serums:'serum',masks:'mask',pads:'pad',moisturizers:'moisturizer',
-    notebooks:'notebook',books:'book',cases:'case',puzzles:'puzzle',journals:'journal',wallets:'wallet',sleeves:'sleeve',organizers:'organizer',organiser:'organizer',organisers:'organizer',bowls:'bowl',mugs:'mug',vases:'vase',carafes:'carafe',towels:'towel',lamps:'lamp',
-    grey:'gray',colour:'color',accessory:'accessories',household:'home',
-  };
-  const taxonomy={
-    sneaker:['shoe'],flat:['shoe'],loafer:['shoe'],pump:['shoe','heel'],heel:['shoe'],sandal:['shoe'],slipper:['shoe'],
-    shirt:['top','clothing'],blouse:['shirt','top','clothing'],tee:['shirt','top','clothing'],
-    sweater:['top','clothing'],dress:['clothing'],skirt:['clothing'],jean:['pants','clothing'],
-    jacket:['clothing'],pants:['clothing'],tote:['bag'],crossbody:['bag'],hoop:['earring','jewelry'],earring:['jewelry'],
-    cleanser:['skincare'],serum:['skincare'],moisturizer:['skincare'],
-  };
-  function words(text){
-    return (String(text??'').normalize('NFKD').toLowerCase().replace(/\p{Mark}/gu,'')
-      .replace(/\b([a-z]+)[’']s\b/g,'$1').match(/[a-z0-9]+/g)||[])
-      .filter(w=>!stop.has(w)).map(w=>Object.hasOwn(aliases,w)?aliases[w]:w);
-  }
-  function search(items,query){
-    const requested=words(query);
-    const terms=[...new Set(requested)];
-    if(!terms.length)return String(query??'').trim()?[]:items.slice();
-    return items.map((p,index)=>{
-      const title=words(p.title);
-      if(terms.includes('leather')&&!terms.includes('faux')&&!terms.includes('vegan')&&/\b(?:faux|vegan|synthetic)\s+leather\b/.test(String(p.title).toLowerCase()))return null;
-      const tags=words((p.tags||[]).join(' '));
-      const detail=words(p.detail);
-      const categorization=words([p.category,p.store].join(' '));
-      const related=new Set([...title,...tags].flatMap(w=>Object.hasOwn(taxonomy,w)?taxonomy[w]:[]));
-      const scores=terms.map(t=>title.includes(t)?9:tags.includes(t)?6:categorization.includes(t)?5:detail.includes(t)?4:related.has(t)?3:0);
-      if(scores.includes(0))return null;
-      const contiguous=title.some((_,i)=>requested.every((t,j)=>title[i+j]===t));
-      return {p,index,score:scores.reduce((a,b)=>a+b,0)+(contiguous?8:0)};
-    }).filter(Boolean).sort((a,b)=>Number(a.p.sample)-Number(b.p.sample)||b.score-a.score||a.index-b.index).map(x=>x.p);
-  }
+  const search=(items,query)=>root.GoodfindProductSearch(items,query);
   function groupByStore(items){return items.reduce((groups,p)=>{(groups[p.store||'Sample store']??=[]).push(p);return groups},{})}
   root.GoodfindCatalog={catalog,products,browseProducts,distinctBrowse,itemUrl,search,groupByStore};
 })(typeof globalThis!=='undefined'?globalThis:this);

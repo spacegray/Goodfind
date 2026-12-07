@@ -2,6 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 require('../dist/retailer-products.js');
+require('../dist/product-search.js');
 require('../dist/catalog.js');
 require('../dist/demo-cart.js');
 const m=globalThis.GoodfindDemoCart;

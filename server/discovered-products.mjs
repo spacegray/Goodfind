@@ -1,3 +1,5 @@
+import '../dist/product-search.js';
+import '../dist/web-favorites.js';
 import {reply,str,https,handleShoppingSearch} from './shopping-search.mjs';
 const catalogMaxAge=30*24*60*60*1000;
 const catalogMaxRows=2500;
@@ -13,25 +15,19 @@ const retailPaths=new Map([
   ['everlane.com',/^\/products\/[a-z0-9-]+$/i],
   ['baggu.com',/^\/products\/[a-z0-9-]+$/i]
 ]);
-function stableListingUrl(record){
-  const safe=https(record?.product_link)||https(record?.link);
-  if(!safe)return '';
-  const u=new URL(safe);
-  const domain=u.hostname.toLowerCase().replace(/^www\./,'');
-  if(u.port)return '';
-  if(domain==='google.com'){
-    const id=u.pathname.match(/^\/shopping\/product\/(\d{5,25})\/?$/)?.[1];
-    const composite=u.searchParams.get('prds')||'';
-    const hasProductRoute=['/search','/shopping'].includes(u.pathname)&&composite.length<1600;
-    const embedded=hasProductRoute?composite.match(/(?:^|,)catalogid:([1-9]\d{4,24})(?:,|$)/)?.[1]:'';
-    const declared=String(record.product_id||'');
-    const providerId=hasProductRoute&&composite&&/^[1-9]\d{4,24}$/.test(declared)?declared:'';
-    const catalogId=id||embedded||providerId;
-    return catalogId?'https://www.google.com/shopping/product/'+catalogId:'';
+function stableListingUrl(record,title,store){
+  let google='';
+  for(const candidate of [record.product_link,record.link]){
+    const safe=https(candidate);
+    if(!safe)continue;
+    const u=new URL(safe);
+    if(u.port)continue;
+    const domain=u.hostname.toLowerCase().replace(/^www\./,'');
+    const path=u.pathname.replace(/\/$/,'');
+    if(retailPaths.get(domain)?.test(path))return u.origin+path;
+    if(domain==='google.com' && (path.startsWith('/shopping/product/') || u.searchParams.has('prds')))google=safe;
   }
-  const path=u.pathname.replace(/\/$/,'');
-  if(!retailPaths.get(domain)?.test(path))return '';
-  return 'https://'+u.hostname.toLowerCase()+path;
+  return google?globalThis.GoodfindWeb.destination({title,store,link:google})?.href||'':'';
 }
 const excludedDiscovery=/\b(?:adult toy|sex toy|pornographic|firearm|handgun|pistol|ammunition|cannabis|marijuana|vape|prescription|ssn|social security)\b/i;
 function reusableText(input,max){
@@ -42,7 +38,8 @@ function reusableText(input,max){
 export function catalogListings(records){
   const chosen=new Map();
   for(const row of Array.isArray(records)?records.slice(0,60):[]){
-    const link=stableListingUrl(row),title=reusableText(row?.title,180),store=reusableText(row?.source,80);
+    const title=reusableText(row?.title,180),store=reusableText(row?.source,80);
+    const link=title&&store&&stableListingUrl(row,title,store);
     if(link&&title&&store&&!chosen.has(link))chosen.set(link,{link,title,store});
     if(chosen.size===12)break;
   }
@@ -58,30 +55,27 @@ export async function rememberListings(db,records,now=Date.now()){
   await db.batch(statements);
   return safe.length;
 }
-const catalogSkip=new Set(['a','an','the','for','with','and','or','of','in','my','me','find','please','show','looking','pair','size','everyday']);
-const catalogAliases={trainers:'sneaker',trousers:'pant',trouser:'pant',sunnies:'sunglass',purses:'bag'};
-const catalogWords=text=>[...new Set((String(text).normalize('NFKD').toLowerCase().replace(/\p{Mark}/gu,'').match(/[\p{L}\p{N}]+/gu)||[]).filter(x=>!catalogSkip.has(x)).map(x=>Object.hasOwn(catalogAliases,x)?catalogAliases[x]:(x.length>3&&x.endsWith('s')&&!x.endsWith('ss')?x.slice(0,-1):x)))];
 export function matchDiscovered(rows,query){
-  const requested=catalogWords(query);
-  if(!requested.length||requested.length>20)return [];
-  return rows.map(p=>{
-    const title=catalogWords(p.title),store=catalogWords(p.store);
-    const points=requested.map(word=>title.includes(word)?3:store.includes(word)?1:0);
-    return {p,score:points.includes(0)?0:points.reduce((a,b)=>a+b,0)};
-  }).filter(hit=>hit.score>0).sort((a,b)=>b.score-a.score||b.p.last_seen-a.p.last_seen).slice(0,12).map(({p})=>p);
+  if(!query.trim())return [];
+  return globalThis.GoodfindProductSearch(rows,query).slice(0,48);
 }
-export async function readDiscovered(db,{query='',recent=false,now=Date.now()}={}){
+export async function readDiscovered(db,{query='',recent=false,offset=0,now=Date.now()}={}){
   if(!db)return [];
   const q=db.prepare(recent
-    ?"SELECT title,store,link,last_seen FROM discovered_products WHERE last_seen>=?1 ORDER BY last_seen DESC,link LIMIT 6"
+    ?"SELECT title,store,link,last_seen FROM discovered_products WHERE last_seen>=?1 ORDER BY last_seen DESC,link LIMIT 13 OFFSET ?2"
     :"SELECT title,store,link,last_seen FROM discovered_products WHERE last_seen>=?1 ORDER BY last_seen DESC,link LIMIT 2500");
-  const {results=[]}=await q.bind(now-catalogMaxAge).all();
+  const {results=[]}=await q.bind(now-catalogMaxAge,...(recent?[offset]:[])).all();
   const selected=recent?results:matchDiscovered(results,query);
   return selected.map(({title,store,link})=>({title,store,link,catalog:true}));
 }
 export async function handleDiscovered(request,env){
   if(request.method==='GET'){
-    try{return reply(200,{source:'catalog',results:await readDiscovered(env.DB,{recent:true})});}
+    try{
+      const offset=Number(new URL(request.url).searchParams.get('offset')||0);
+      if(!Number.isInteger(offset)||offset<0||offset>catalogMaxRows)return reply(400,{error:'Invalid page'});
+      const rows=await readDiscovered(env.DB,{recent:true,offset});
+      return reply(200,{source:'catalog',results:rows.slice(0,12),nextOffset:rows.length>12?offset+12:null});
+    }
     catch{return reply(503,{error:'Saved finds are unavailable'});}
   }
   return handleShoppingSearch(request,env,{catalogOnly:true});

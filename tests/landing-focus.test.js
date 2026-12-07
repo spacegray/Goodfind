@@ -14,8 +14,9 @@ test('the only hero promotion and desktop/mobile navigation lead to the real stu
   const studio=readFileSync('dist/try-on.html','utf8');
   for(const page of [home,studio]){
     assert.match(page,/href="\/try-on\.html\?item=micas-corset&amp;look=after-hours"/);
-    assert.match(page,/href="\/try-on\.html\?item=quince-edit-navy-canvas"/);
-    for(const match of page.matchAll(/src="(\/assets\/(?:micas-look-after-hours|winter-navy-teak)\.webp)"/g))assert.ok(existsSync('dist'+match[1]));
+    const mensUrl=page===studio?'quince-studio-leather-flight&amp;look=flight-club':'quince-edit-navy-canvas';
+    assert.ok(page.includes('href="/try-on.html?item='+mensUrl+'"'));
+    for(const match of page.matchAll(/src="(\/assets\/(?:micas-look-after-hours|winter-navy-teak|winter-flight-club)\.webp)"/g))assert.ok(existsSync('dist'+match[1]));
   }
   assert.ok(home.indexOf('id="fitting-spotlight"')<home.indexOf('id="retailer-edit"'));
 });

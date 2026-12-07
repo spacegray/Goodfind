@@ -24,7 +24,7 @@ test('only safe product pointers are persisted; no search URLs, metadata, query 
   const results=catalogListings([...seed,seed[0],{title:'name@example.com',source:'Target',link:seed[0].product_link},{title:'Custom name mug',source:'Sample',link:'https://www.google.com/shopping/product/8000800'},{title:'Arbitrary link',source:'Other',link:'https://bad.example'}]);
   assert.deepEqual(results,[
     {title:'Linen Wide Leg Pants',store:'Target',link:'https://www.target.com/p/linen-pants/-/A-1234'},
-    {title:'Floral Cotton Sundress',store:'Nordstrom',link:'https://www.google.com/shopping/product/1234567890'}
+    {title:'Floral Cotton Sundress',store:'Nordstrom',link:'https://www.google.com/search?tbm=shop&q=Floral+Cotton+Sundress+Nordstrom'}
   ]);
 });
 test('catalog is shared, expired listings disappear, and repeat results upsert without duplicates',async()=>{
@@ -59,4 +59,24 @@ test('first live search saves eligible results; a related query returns its link
   assert.deepEqual(miss,{source:'catalog',results:[]});
   assert.equal(calls,1);
   sql.close();
+});
+
+test('recent pages include older discoveries and exclude expired rows without using the provider',async()=>{
+  const {db,sql}=database(),now=Date.now();
+  const put=sql.prepare('INSERT INTO discovered_products(link,title,store,last_seen) VALUES(?,?,?,?)');
+  for(let i=0;i<17;i++)put.run('https://shop.test/'+i,'Linen jacket '+i,'Example',now-i);
+  put.run('https://shop.test/old','Expired linen jacket','Example',now-31*86400000);
+  const {handleDiscovered}=await import('../server/discovered-products.mjs');
+  const page=async offset=>(await handleDiscovered(new Request('https://goodfind.test/api/discovered?offset='+offset),{DB:db})).json();
+  const first=await page(0),second=await page(first.nextOffset);
+  assert.equal(first.results.length,12);
+  assert.equal(second.results.length,5);
+  assert.equal(second.nextOffset,null);
+  assert.equal(new Set([...first.results,...second.results].map(p=>p.link)).size,17);
+  assert.equal((await readDiscovered(db,{query:'lin jakcet'})).length,17);
+  sql.close();
+});
+test('a supplied merchant product link wins over a Google listing identifier',()=>{
+  const rows=catalogListings([{...seed[0],product_link:seed[1].link,link:seed[0].product_link}]);
+  assert.equal(rows[0].link,'https://www.target.com/p/linen-pants/-/A-1234');
 });

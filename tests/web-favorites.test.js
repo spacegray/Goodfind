@@ -11,3 +11,9 @@ const product=normalize({title:'Jacket',store:'Example',link:'https://example.co
 assert.equal(product.link,'https://example.com/item');assert.equal(product.price,'$25');
 assert.equal(normalize({title:'Jacket',store:'Example',link:'https://example.com/item'}).id,product.id);
 console.log('Web result normalization and search preferences checks passed');
+const {destination}=globalThis.GoodfindWeb;
+const old='https://www.google.com/shopping/product/123456789';
+assert.equal(destination({link:old,title:'Thermos Lunch Tote Bag',store:'Target'}).href,'https://www.target.com/p/-/A-95097769');
+const fallback=destination({link:old,title:'Another bag',store:'A & B'});
+assert.equal(new URL(fallback.href).searchParams.get('q'),'Another bag A & B');
+assert.equal(destination({link:'javascript:alert(1)',title:'Bag'}),null);

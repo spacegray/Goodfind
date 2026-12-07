@@ -1,3 +1,4 @@
+import {approvedPhotoProvider} from './fixtures/photo-provider.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -5,9 +6,12 @@ import {runInNewContext} from 'node:vm';
 import {MICAS_CUSTOM_ID,micasLooks,micasPieces,initialMicasLook,selectedMicasPieces} from '../dist/micas-studio-data.mjs';
 import {fittingDownloadName} from '../dist/ai-fitting-ui.mjs';
 import {lookItems} from '../dist/my-outfits.mjs';
-import {handleAiFitting} from '../server/ai-fitting.mjs';
+import {handleAiFitting as handleUpload} from '../server/ai-fitting.mjs';
 const read=path=>readFileSync(path,'utf8');
 
+function handleAiFitting(request,env,options={}) {
+  return handleUpload(request,env,{...options,fetcher:approvedPhotoProvider(options.fetcher)});
+}
 test('27 MICAS variants retain exact listing photos, category coverage and eight styling recipes',()=>{
  const ctx={};
  runInNewContext(read('dist/retailer-products.js')+read('dist/overlay-sources.js'),ctx);
@@ -54,7 +58,7 @@ test('MICAS generation accepts footwear, bags or sunglasses alone, gates by owne
   let refs=[],sent=0;
   const body=new FormData();
   body.set('item',MICAS_CUSTOM_ID);
-  body.set('consent','photo-to-openai-v1');
+  body.set('consent','photo-screen-and-preview-v2');
   body.set('pieces',JSON.stringify(picks));
   body.set('photo',photo,'person.jpg');
   const result=await handleAiFitting(new Request(url,{method:'POST',body,headers:{...headers,Origin:'https://goodfind.test'}}),env,{
@@ -76,6 +80,9 @@ test('MICAS generation accepts footwear, bags or sunglasses alone, gates by owne
  for(const id of ['micas-sunglasses','micas-clutch','micas-boots']){
   assert.deepEqual(await attempt([id]),{status:200,refs:[micasPieces[id].asset],sent:1});
  }
+ const four=[...micasLooks['after-hours'].items,'micas-boots'];
+ assert.deepEqual(await attempt(four),{status:200,refs:selectedMicasPieces(four).map(piece=>piece.asset),sent:1});
+ assert.deepEqual(await attempt([...four,'micas-suede']),{status:400,refs:[],sent:0});
  const mixed=await attempt(micasLooks['winter-satin'].items);
  assert.equal(mixed.status,200);
  assert.deepEqual(new Set(mixed.refs),new Set(micasLooks['winter-satin'].items.map(id=>micasPieces[id].asset)));
@@ -109,11 +116,12 @@ test('MICAS keeps the photo controls and places My Looks immediately after the o
  const overlay=html.indexOf('id="listing-overlay"');
  const gallery=html.indexOf('id="my-outfits"');
  assert.ok(photoStart>0&&overlay>photoStart&&gallery>overlay);
+ assert.equal(html.slice(photoStart,overlay).match(/<select data-micas-piece/g).length,4);
  assert.equal(html.match(/id="my-outfits"/g).length,1);
  assert.match(html.slice(photoStart,overlay),/Try it on with <em>your photo\.<\/em>/);
  for(const selector of ['data-ai-adjust','data-ai-zoom','data-ai-save-look','data-ai-preview-pieces']){
   assert.ok(html.slice(photoStart,overlay).includes(selector),selector);
  }
  assert.match(html.slice(gallery),/My <em>Looks\.<\/em>/);
- assert.match(readFileSync('dist/my-outfits.mjs','utf8'),/goodfind-my-outfits-v1/);
+ assert.match(readFileSync('dist/my-outfits.mjs','utf8'),/goodfind-my-outfits-v2/);
 });

@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict');
+require('../dist/product-search.js');
 require('../dist/catalog.js');
 const {catalog,search,groupByStore}=globalThis.GoodfindCatalog;
 assert.equal(catalog.length,11);

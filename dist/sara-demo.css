@@ -1,0 +1,20 @@
+.sara-guide{position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;z-index:90;box-sizing:border-box;width:min(25rem,calc(100vw - 24px));max-height:48svh;overflow:auto;background:#fffaf4;color:#341824;border:1px solid #794156;border-top:4px solid #561c34;border-radius:14px;box-shadow:0 8px 28px #2e172a26;padding:.75rem 1rem;font:1rem/1.4 system-ui;text-align:left}
+.sara-top,.sara-controls{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.sara-top{gap:.65rem}.sara-top strong{font-size:.94rem}.sara-top span{font-size:.82rem}.sara-top button{margin-left:auto}
+.sara-guide h2{font:600 1.45rem/1.15 Georgia,serif;margin:.45rem 0 .35rem;color:#511a37;letter-spacing:-.025em}
+.sara-guide p{font:inherit;margin:.35rem 0 .6rem;color:#3a2931}.sara-guide a,.sara-guide button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:.25rem .65rem;box-sizing:border-box;font:600 .86rem/1.2 system-ui;border:1px solid #ac929d;border-radius:99px;color:#511a37;background:#fffaf4;cursor:pointer;text-decoration:none}
+.sara-guide .sara-primary{background:#baef63;color:#261722;border-color:#699038}.sara-guide :focus-visible{outline:3px solid #84385f;outline-offset:2px}
+.sara-guide [hidden],[data-demo-launch][hidden],[data-session-action][hidden]{display:none!important}
+body{padding-bottom:calc(var(--sara-height,12rem) + 1.5rem)}html{scroll-padding-bottom:calc(var(--sara-height,12rem) + 1rem)}
+@media(max-width:600px){.sara-guide{max-height:42svh;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:auto;padding:.5rem .75rem}.sara-guide p{font-size:.93rem}.sara-guide a,.sara-guide button{min-height:44px}}
+
+html:has(.sara-guide),html.tour-active{scroll-behavior:auto!important}
+.tour-active .page-jumps{display:none!important}
+.tour-target{outline:3px solid #42712c!important;outline-offset:-3px;box-shadow:inset 0 0 0 5px #baef63;scroll-margin-top:8px}
+.tour-clock{display:block;margin-top:.5rem;font-size:.8rem}
+@media(prefers-reduced-motion:no-preference){html.tour-active body{animation:tour-appear .22s ease-out}html.tour-leaving body{opacity:.03;transition:opacity .15s ease} @keyframes tour-appear{from{opacity:.08}to{opacity:1}}}
+@media(prefers-reduced-motion:reduce){html:focus-within,html{scroll-behavior:auto!important}.tour-active *, .tour-active *::before,.tour-active *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(forced-colors:active){.tour-target{outline-color:Highlight!important}}
+@media(max-height:500px){.sara-guide{max-height:42dvh}}
+
+.sara-guide~.page-jumps,.tour-active .test-user[hidden]{display:none!important}

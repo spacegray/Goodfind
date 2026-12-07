@@ -1,10 +1,14 @@
+import {approvedPhotoProvider} from './fixtures/photo-provider.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
-import {BAG,SKIRT,KAIA,LOOK,MAX_BODY,handleAiFitting,mensFittingProducts} from '../server/ai-fitting.mjs';
+import {BAG,SKIRT,KAIA,LOOK,MAX_BODY,handleAiFitting as handleUpload,mensFittingProducts} from '../server/ai-fitting.mjs';
 import {guideFittingSteps,showView,connectAiFitting,connectPersonalPhotoForm,fittingDownloadName,setFittingDownload,nextFittingStep} from '../dist/ai-fitting-ui.mjs';
 import {lookItems,outfitRecord} from '../dist/my-outfits.mjs';
+function handleAiFitting(request,env,options={}) {
+  return handleUpload(request,env,{...options,fetcher:approvedPhotoProvider(options.fetcher)});
+}
 const here='https://goodfind.test';
 const photo=new Blob([readFileSync('dist/assets/baggu-fig-ai-reference.jpg')],{type:'image/jpeg'});
 const img=Buffer.from(await photo.arrayBuffer()).toString('base64');
@@ -26,7 +30,7 @@ function setup(){
  };
  return {env:{AI_FITTING_ENABLED:'1',AI_FITTING_TEST_EMAILS:username,Goodfind_Fitting_Studio_API:'test',DB},sql,fetcher,calls:()=>calls};
 }
-function req({headers=signed,origin=here,consent='photo-to-openai-v1',item=BAG,file=photo}={}){
+function req({headers=signed,origin=here,consent='photo-screen-and-preview-v2',item=BAG,file=photo}={}){
  const body=new FormData();body.set('item',item);if(consent)body.set('consent',consent);body.set('photo',file,'photo.jpg');
  return new Request(here+'/api/ai-fitting',{method:'POST',headers:{Origin:origin,...headers},body});
 }
@@ -199,12 +203,14 @@ test('photo and consent events guide the signed-in HTML without triggering an up
     assert.deepEqual(active(),['photo']);assert.equal(btn.disabled,true);
   } finally {globalThis.fetch=previousFetch;globalThis.addEventListener=previousListen;}
 });
-test('gallery remains accessible to the pilot owner even if generation is paused',async()=>{
+test('gallery identity follows each current login even when the pilot is paused',async()=>{
  const x=setup();x.env.AI_FITTING_ENABLED='0';
- const owner=await handleAiFitting(new Request(here+'/api/ai-fitting?gallery=1',{headers:signed}),x.env);
- const visitor=await handleAiFitting(new Request(here+'/api/ai-fitting?gallery=1'),x.env);
- assert.deepEqual(await owner.json(),{canOpenGallery:true});
- assert.deepEqual(await visitor.json(),{canOpenGallery:false});
+ const check=async(headers,version=2)=>(await handleAiFitting(new Request(here+'/api/ai-fitting?gallery='+version,{headers}),x.env)).json();
+ const first=await check(signed);assert.match(first.scope,/^[a-f0-9]{64}$/);
+ assert.deepEqual(await check(signed),first);
+ assert.notEqual((await check({'oai-authenticated-user-id':'other'})).scope,first.scope);
+ assert.deepEqual(await check({}),{scope:null});
+ assert.deepEqual(await check(signed,1),{canOpenGallery:false});
 });
 
 test('pilot allows ten daily attempts, rejects the eleventh, and resets at UTC midnight',async()=>{
@@ -304,7 +310,7 @@ test('custom fitter accepts solo eyewear and accessory mixes, but never arbitrar
  const env={...x.env,AI_FITTING_ENABLED:'1',Goodfind_Fitting_Studio_API:'production-fixture'};
  const avery='quince-avery-black-green', belt='quince-edit-bourbon-belt', shoes='quince-edit-white-high-top', alternateShoes='quince-winter-high-top';
  const submit=async(pieces,expected)=>{
-   const body=new FormData();body.set('item',CUSTOM_MENS_ID);body.set('consent','photo-to-openai-v1');body.set('photo',photo,'person.jpg');body.set('pieces',JSON.stringify(pieces));
+   const body=new FormData();body.set('item',CUSTOM_MENS_ID);body.set('consent','photo-screen-and-preview-v2');body.set('photo',photo,'person.jpg');body.set('pieces',JSON.stringify(pieces));
    let forwarded=0;
    const response=await handleAiFitting(new Request(apiPath,{method:'POST',headers:{...signed,Origin:here},body}),env,{
      now:new Date(Date.UTC(2026,11,4)),
@@ -319,8 +325,8 @@ test('custom fitter accepts solo eyewear and accessory mixes, but never arbitrar
    });
    assert.equal(response.status,expected);assert.equal(forwarded,expected===200?1:0);
  };
- for(const p of [[avery],[belt],[shoes],[avery,shoes,belt]])await submit(p,200);
- for(const p of [[],[shoes,alternateShoes],[avery,avery],[avery,belt,shoes,'quince-edit-mesh-olive'],['https://example.com/shoes.jpg'],['__proto__']])await submit(p,400);
+ for(const p of [[avery],[belt],[shoes],[avery,shoes,belt],[avery,belt,shoes,'quince-edit-mesh-olive']])await submit(p,200);
+ for(const p of [[],[shoes,alternateShoes],[avery,avery],[avery,belt,shoes,'quince-edit-mesh-olive','quince-studio-french-terry'],['https://example.com/shoes.jpg'],['__proto__']])await submit(p,400);
  assert.deepEqual(selectedMensPieces([belt,shoes,avery]),selectedMensPieces([avery,shoes,belt]));
 });
 
@@ -364,9 +370,11 @@ test('Adjust preview waits for an explicit retry, uses the same source and displ
    '[data-ai-loading]':loading,'[data-ai-placeholder]':placeholder
  },s),querySelectorAll:()=>[],reportValidity:()=>true};
  const calls=[];
- const beforeFetch=globalThis.fetch,beforeListen=globalThis.addEventListener;
+ const beforeFetch=globalThis.fetch,beforeListen=globalThis.addEventListener,beforeDocument=globalThis.document;
  let selected=['micas-suede-mini','micas-suede-jacket'], prepared=0;
  try{
+   globalThis.document={createElement:()=>({})};
+   status.append=link=>{status.contact=link;};notice.append=link=>{notice.contact=link;};
    globalThis.addEventListener=()=>{};
    globalThis.fetch=async(_,init)=>{
      calls.push(init.body);
@@ -374,6 +382,8 @@ test('Adjust preview waits for an explicit retry, uses the same source and displ
      assert.equal(loading.dataset.previous,calls.length===1?'false':'true');
      assert.match(loadingLabel.textContent,calls.length===1?/Creating/:/Adjusting/);
      if(calls.length===2)return Response.json({error:'Try again later.'},{status:429});
+     if(calls.length===4)return Response.json({code:'screening_unavailable',error:'Please try again later.'},{status:503});
+     if(calls.length===5)return Response.json({code:'photo_declined',error:'Please choose another photo.'},{status:422});
      return new Response(photo,{headers:{'Content-Type':'image/jpeg'}});
    };
    connectPersonalPhotoForm(form,()=> 'micas-womens-custom',{
@@ -398,6 +408,52 @@ test('Adjust preview waits for an explicit retry, uses the same source and displ
      assert.equal(body.get('pieces'),calls[0].get('pieces'));
      assert.deepEqual(await body.get('photo').arrayBuffer(),await calls[0].get('photo').arrayBuffer());
    }
-   field.files=[];await field.listeners.change();assert.equal(result.hidden,true);assert.equal(retry.disabled,true);
- }finally{globalThis.fetch=beforeFetch;globalThis.addEventListener=beforeListen;}
+   adjust.listeners.click();
+   await retry.listeners.click();
+   assert.equal(notice.contact.href,'/about#contact');assert.equal(result.hidden,false);assert.equal(retry.disabled,false);
+   await retry.listeners.click();
+   assert.equal(status.contact.href,'/about#contact');assert.equal(result.hidden,true);assert.equal(retry.disabled,true);
+   assert.equal(consent.checked,false);assert.equal(field.value,'');assert.equal(generate.disabled,true);
+ }finally{globalThis.fetch=beforeFetch;globalThis.addEventListener=beforeListen;if(beforeDocument===undefined)delete globalThis.document;else globalThis.document=beforeDocument;}
+});
+
+test('only approved uploads reach rendering; both reviewers check the original and failures stay private',async()=>{
+ const decision=content=>({choices:[{finish_reason:'stop',message:{content}}]});
+ for(const [moderation,review,expected,steps] of [
+  [{results:[{flagged:true}]},null,422,1],
+  [{results:[]},null,503,1],
+  [{results:[{flagged:false}]},decision('{"decision":"reject"}'),422,2],
+  [{results:[{flagged:false}]},{choices:[{finish_reason:'stop',message:{refusal:'internal reason'}}]},422,2],
+  [{results:[{flagged:false}]},{choices:[{finish_reason:'length'}]},503,2],
+  [{results:[{flagged:false}]},decision('invalid'),503,2],
+  [{results:[{flagged:false}]},new Response('provider detail',{status:429}),503,2],
+  [new Error('private provider failure'),null,503,1],
+  [{results:[{flagged:false}]},decision('{"decision":"approve"}'),200,3]
+ ]){
+  const x=setup(),seen=[];
+  const result=await handleUpload(req(),x.env,{reference:photo,fetcher:async(url,init)=>{
+   const path=new URL(url).pathname;
+   seen.push(path);
+   if(path.endsWith('/edits'))return x.fetcher(url,init);
+   const payload=JSON.parse(init.body);
+   const first=path.endsWith('/moderations');
+   assert.equal(first?payload.input[0].image_url.url:payload.messages[1].content[0].image_url.url,'data:image/jpeg;base64,'+img);
+   if(!first)assert.equal(payload.store,false);
+   const reply=first?moderation:review;
+   if(reply instanceof Error)throw reply;
+   return reply instanceof Response?reply:Response.json(reply);
+  }});
+  assert.equal(result.status,expected);
+  assert.deepEqual(seen,['/v1/moderations','/v1/chat/completions','/v1/images/edits'].slice(0,steps));
+  if(expected!==200){
+   const body=await result.json();
+   assert.equal(body.code,expected===422?'photo_declined':'screening_unavailable');
+   assert.doesNotMatch(body.error,/provider|child|nudity|internal/i);
+  }
+ }
+});
+test('earlier preview-only consent cannot initiate a safety check',async()=>{
+ const x=setup();
+ const r=await handleUpload(req({consent:'photo-to-openai-v1'}),x.env,{reference:photo,fetcher:()=>assert.fail('unexpected network call')});
+ assert.equal(r.status,400);
 });

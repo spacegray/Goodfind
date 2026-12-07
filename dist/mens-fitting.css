@@ -76,24 +76,33 @@ goodfind-try-on[hidden]{display:none!important}
 .micas-wardrobe-rack img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#eee7dd;border-radius:6px}
 .micas-board:has(>a:only-child){grid-template-columns:minmax(0,1fr);justify-items:center}
 .micas-board>a:only-child{width:min(100%,16rem)}
-/* Pick a look, see it styled, then shop its pieces. */
-:is(#micas-fitting,#mens-fitting){grid-template-areas:"copy visual" "pieces pieces" "personal personal";align-items:start;gap:clamp(1rem,2.5vw,2rem)}
+/* MICAS: pick a look, see it styled, then shop its pieces. */
+#micas-fitting{grid-template-areas:"copy visual" "pieces pieces" "personal personal";align-items:start;gap:clamp(1rem,2.5vw,2rem)}
 #micas-fitting .micas-look-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
 #micas-fitting .micas-look-buttons button{border-radius:9px;padding:.5rem .65rem;text-align:start;font-size:.9rem}
-:is(#micas-fitting,#mens-fitting) .fitting-personal-jump{margin:1rem 0 0}
-:is(#micas-fitting,#mens-fitting) .fitting-personal-jump a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .8rem;border:1px solid #511a37;border-radius:99px;background:#511a37;color:#fffaf6;font-weight:700;text-decoration:none}
-:is(#micas-fitting,#mens-fitting) .fitting-personal-jump a:hover{background:#baef63;color:#351a29}
-:is(#micas-fitting,#mens-fitting) .ai-shopping>section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.55rem}
-:is(#micas-fitting,#mens-fitting) .ai-shopping>section>.eyebrow{grid-column:1/-1}
-:is(#micas-fitting,#mens-fitting) .ai-shopping .ai-shop-tile{border:1px solid var(--gf-line);border-radius:10px;padding:.5rem;margin:0;grid-template-columns:minmax(0,1fr);gap:.25rem}
-:is(#micas-fitting,#mens-fitting) .ai-shopping .ai-shop-controls{justify-content:flex-end}
-:is(#micas-fitting,#mens-fitting) .ai-shopping>.ai-shop-cart-link{margin-top:.55rem}
-:is(#micas-fitting,#mens-fitting) .ai-shopping p[role=status]:empty{display:none}
+#micas-fitting .micas-personal-jump{margin:1rem 0 0}
+#micas-fitting .micas-personal-jump a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .8rem;border:1px solid #511a37;border-radius:99px;background:#511a37;color:#fffaf6;font-weight:700;text-decoration:none}
+#micas-fitting .micas-personal-jump a:hover{background:#baef63;color:#351a29}
+#micas-fitting .ai-shopping>section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.55rem}
+#micas-fitting .ai-shopping>section>.eyebrow{grid-column:1/-1}
+#micas-fitting .ai-shopping .ai-shop-tile{border:1px solid var(--gf-line);border-radius:10px;padding:.5rem;margin:0;grid-template-columns:minmax(0,1fr);gap:.25rem}
+#micas-fitting .ai-shopping .ai-shop-controls{justify-content:flex-end}
+#micas-fitting .ai-shopping>.ai-shop-cart-link{margin-top:.55rem}
+#micas-fitting .ai-shopping p[role=status]:empty{display:none}
 #micas-fitting .micas-wardrobe-rack{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
-@media(max-width:760px){
-  :is(#micas-fitting,#mens-fitting){grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "visual" "pieces" "personal"}
-  :is(#micas-fitting,#mens-fitting) .ai-shopping .ai-shop-tile{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:740px){
+  #micas-fitting{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "visual" "pieces" "personal"}
+  #micas-fitting .ai-shopping .ai-shop-tile{grid-template-columns:minmax(0,1fr) auto}
 }
 
 #mens-fitting .knit-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
 #mens-fitting .knit-options button{border-radius:9px;padding:.5rem .65rem;text-align:start;font-size:.9rem}
+
+.knit-fitting .knit-visual img.product-flatlay{box-sizing:border-box;padding:clamp(1rem,4vw,2.5rem);background:#ece8e0}
+
+.mens-garments{display:grid;gap:.5rem;margin-block:1.1rem;min-width:0}
+.mens-garments label{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:center;gap:.5rem;font-weight:700}
+.mens-garments select{width:100%;min-width:0;min-height:44px;padding:.45rem .55rem;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:.55rem;font:inherit;font-weight:500}
+
+#mens-fitting{column-gap:clamp(1.5rem,4vw,3.5rem);row-gap:clamp(1.4rem,3vw,2.25rem)}
+#mens-fitting .ai-shopping>section{gap:.9rem}

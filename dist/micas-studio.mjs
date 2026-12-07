@@ -1,7 +1,7 @@
-import {reopenSavedPieces} from './my-outfits.mjs?v=looks2';
-import {MICAS_CUSTOM_ID,micasGroups,micasPieces,micasLooks,initialMicasLook,selectedMicasPieces} from './micas-studio-data.mjs?v=4';
+import {reopenSavedPieces} from './my-outfits.mjs?v=saved4';
+import {MICAS_CUSTOM_ID,micasGroups,micasPieces,micasLooks,initialMicasLook,selectedMicasPieces} from './micas-studio-data.mjs?v=micas4';
 import {mountFittingActions} from './fitting-actions.mjs?v=piece-icons1';
-import {connectPersonalPhotoForm} from './ai-fitting-ui.mjs?v=23';
+import {connectPersonalPhotoForm} from './ai-fitting-ui.mjs?v=micas4';
 
 export function connectMicas(root,id,requested){
   const q=s=>root.querySelector(s), form=q('form'), preset=form.elements.look;
@@ -44,7 +44,7 @@ export function connectMicas(root,id,requested){
     const areas={dress:'shoulders through the expected hem',layer:'upper body',top:'upper body',bottom:'waist and legs',bag:'one hand and wrist',shoes:'both feet',eyewear:'face'};
     const visible=[...new Set(pieces.map(piece=>areas[micasPieces[piece].slot]))];
     q('[data-ai-photo-tip]').textContent=visible.length?'Choose a well-lit photo that shows your '+new Intl.ListFormat('en',{type:'conjunction'}).format(visible)+'.':'Choose a well-lit photo that shows where the selected pieces will go.';
-    q('[data-micas-piece-status]').textContent=pieces.length?pieces.length+' of 3 pieces selected.':'Choose at least one piece. Accessories work on their own, too.';
+    q('[data-micas-piece-status]').textContent=pieces.length?pieces.length+' of '+fields.length+' pieces selected.':'Choose at least one piece. Accessories work on their own, too.';
     form.dispatchEvent(new Event('goodfind:pieces-changed'));
   }
   function choose(key){
@@ -118,6 +118,7 @@ export function connectMicas(root,id,requested){
   show(initialMicasLook(id,requested));
   root.hidden=false;
   const status=q('[data-micas-access]');
+  if(globalThis.GoodfindDemo){status.textContent='Explore the sample looks and the 2D preview. Personal-photo generation is in a private pilot.';return;}
   const openingRevision=draftRevision;
   fetch('/api/ai-fitting?item='+MICAS_CUSTOM_ID,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(async data=>{
     if(data?.enabled){

@@ -1,6 +1,6 @@
 import {bindPhotoPicker,MAX_PHOTO_BYTES} from './photo-picker.mjs';
 import {defaults,limits,placement,makeCutout} from './overlay-image.mjs?v=micas2';
-const usesEditSample=id=>/^quince-(winter|edit)-/.test(id??'');
+const usesEditSample=id=>/^(quince-(winter|edit)|uniqlo-mens)-|-studio-/.test(id??'');
 const root=document.querySelector('#listing-overlay');
 if(root){
   const q=s=>root.querySelector(s);

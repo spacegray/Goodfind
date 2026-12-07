@@ -21,6 +21,9 @@ test('custom outfit records reopen distinct, validated piece selections after re
   assert.throws(()=>outfitRecord({key:a,look:mens,photo,filename,pieces:['micas-suede-mini']}));
   const store=new Map([[a,first],[b,second]]);
   let dbReads=0;
+  const scope='1'.repeat(64), originalFetch=globalThis.fetch, originalAccount=globalThis.GoodfindAccount;
+  globalThis.GoodfindAccount={signedIn:true,lookScope:scope};
+  globalThis.fetch=async()=>Response.json({scope});
   const original=globalThis.indexedDB;
   globalThis.indexedDB={open(){
     const request={result:{
@@ -47,5 +50,5 @@ test('custom outfit records reopen distinct, validated piece selections after re
     assert.equal(await reopenSavedPieces(micas,b),null);
     assert.equal(await reopenSavedPieces(micas,'https://example.test/'),null);
     assert.equal(dbReads,5);
-  }finally{globalThis.indexedDB=original;}
+  }finally{globalThis.indexedDB=original;globalThis.fetch=originalFetch;globalThis.GoodfindAccount=originalAccount;}
 });

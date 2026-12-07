@@ -1,9 +1,10 @@
 import {micasPieces} from './micas-studio-data.mjs?v=3';
 import {winterIDs} from './winter-fitting-data.mjs?v=1';
 import {editIDs} from './mens-retailer-edit.mjs?v=1';
+import {mensSingleIds} from './mens-custom-items.mjs?v=mens-wardrobe2';
 const CART='goodfind-retailer-cart-v1',SHOP='goodfind-v1';
 const ids=Object.freeze({
-  ...Object.fromEntries([...winterIDs,...editIDs,...Object.keys(micasPieces)].map(id=>[id,[id]])),
+  ...Object.fromEntries([...mensSingleIds,...winterIDs,...editIDs,...Object.keys(micasPieces)].map(id=>[id,[id]])),
   'quince-skirt-kaia-look':['quince-wine-silk-skirt','quince-black-kaia'],
   'quince-wine-silk-skirt':['quince-wine-silk-skirt'],
   'quince-black-kaia':['quince-black-kaia'],
@@ -16,7 +17,7 @@ const ids=Object.freeze({
 export function fittingItems(item){return Object.hasOwn(ids,item)?[...ids[item]]:[];}
 const approvedThumbs=Object.freeze({
   ...Object.fromEntries(Object.values(micasPieces).map(piece=>[piece.id,piece.asset])),
-  ...Object.fromEntries([...winterIDs,...editIDs].map(id=>[id,'/assets/'+id+'-cutout.webp'])),
+  ...Object.fromEntries([...mensSingleIds,...winterIDs,...editIDs].map(id=>[id,'/assets/'+id+'-cutout.webp'])),
   'quince-wine-silk-skirt':'/assets/quince-ai-reference.jpg',
   'quince-black-kaia':'/assets/kaia-ai-reference.jpg',
   'baggu-fig-crescent-bag':'/assets/baggu-fig-ai-reference.jpg',
@@ -100,18 +101,18 @@ export function mountFittingActions(root,item,{compact=false}={}){
       favorite.className='ai-piece-icon ai-piece-favorite';favorite.append(pieceActionIcon('heart'));
     }
     const refresh=()=>{
-      let active=false;try{active=favoriteIds(localStorage).includes(id);}catch{}
+      let active=false;try{active=favoriteIds(globalThis.GoodfindAccount?.storage ?? localStorage).includes(id);}catch{}
       favorite.setAttribute('aria-pressed',String(active));
       if(compact)favorite.title=active?'Remove from favorites':'Save to favorites';
       else favorite.textContent=active?'Saved to favorites':'Save item to favorites';
       favorite.setAttribute('aria-label',(active?'Remove '+p.title+' from favorites':'Save '+p.title+' to favorites'));
     };
     cart.addEventListener('click',async()=>{
-      try{await updateFittingItem(localStorage,'add',id,navigator.locks);msg.textContent='Added '+p.title+' to Retailer items in your cart. No purchase was made.';}
+      try{await updateFittingItem(globalThis.GoodfindDemo?.storage??globalThis.GoodfindAccount?.storage??localStorage,'add',id,navigator.locks);msg.textContent='Added '+p.title+' to Retailer items in your cart. No purchase was made.';}
       catch{msg.textContent='Could not update the cart on this device.';}
     });
     favorite.addEventListener('click',async()=>{
-      try{await updateFittingItem(localStorage,'favorite',id,navigator.locks);refresh();msg.textContent=favorite.getAttribute('aria-pressed')==='true'?'Saved to favorites.':'Removed from favorites.';}
+      try{await updateFittingItem(globalThis.GoodfindAccount?.storage ?? localStorage,'favorite',id,navigator.locks);refresh();msg.textContent=favorite.getAttribute('aria-pressed')==='true'?'Saved to favorites.':'Removed from favorites.';}
       catch{msg.textContent='Could not update favorites on this device.';}
     });
     refresh();
@@ -127,7 +128,7 @@ export function mountRetailerCart(){
   const empty=document.querySelector('[data-retailer-cart-empty]');
   const status=document.querySelector('[data-retailer-cart-status]');
   function render(){
-    let ids=[];try{ids=retailerCartIds(localStorage);}catch{}
+    let ids=[];try{ids=retailerCartIds(globalThis.GoodfindDemo?.storage??globalThis.GoodfindAccount?.storage??localStorage);}catch{}
     const rows=ids.map(id=>GoodfindCatalog.products.find(p=>p.id===id&&!p.sample)).filter(Boolean);
     empty.hidden=rows.length>0;
     container.replaceChildren(...rows.map(p=>{
@@ -138,7 +139,7 @@ export function mountRetailerCart(){
       const actions=make('div',null,{'class':'cart-item-controls'});
       const remove=make('button','Remove',{type:'button','aria-label':'Remove '+p.title});
       remove.addEventListener('click',async()=>{
-        try{await updateFittingItem(localStorage,'remove',p.id,navigator.locks);render();status.textContent='Removed '+p.title+'.';}
+        try{await updateFittingItem(globalThis.GoodfindDemo?.storage??globalThis.GoodfindAccount?.storage??localStorage,'remove',p.id,navigator.locks);render();status.textContent='Removed '+p.title+'.';}
         catch{status.textContent='Could not update this cart on this device.';}
       });
       actions.append(make('a','View at '+p.store,{href:p.link,target:'_blank',rel:'noopener noreferrer'}),remove);

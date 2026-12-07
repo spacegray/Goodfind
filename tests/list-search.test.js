@@ -34,9 +34,10 @@ test('Tab accepts a visible suggestion once; Shift+Tab, composition and the next
   assert.equal(button.hidden,true);
   assert.equal(input.dispatchEvent(evt('Tab')),true);
 });
-test('only submit from My shopping list with no unfiltered catalog finds triggers web lookup',()=>{
+test('submitted catalog searches can show shopping results alongside local matches; list matching uses online fallback',()=>{
   const args={query:'Linen pants',source:'list',count:0,filtered:false};
   assert.equal(stateFor(args),'Linen pants');
+  assert.equal(stateFor({...args,source:'catalog',count:3}),'Linen pants');
   for(const change of [{source:'unknown'},{count:1},{filtered:true},{query:'…'},{query:' '}])
     assert.equal(stateFor({...args,...change}),'');
 });

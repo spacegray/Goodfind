@@ -38,7 +38,7 @@
     return refresh;
   }
   function stateFor({query,source,count,filtered}){
-    return (source==='list'||source==='catalog')&&!count&&!filtered&&/[\p{L}\p{N}]/u.test(query)?clean(query):'';
+    return (source==='catalog'||(source==='list'&&!count&&!filtered))&&/[\p{L}\p{N}]/u.test(query)?clean(query):'';
   }
   function createFallback({lookup,render}){
     let active='', activeMode, controller, revision=0;

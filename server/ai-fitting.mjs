@@ -1,3 +1,5 @@
+import {screenFittingUpload} from './photo-screening.mjs';
+import {lookScopeFor} from './shopper-account.mjs';
 import {MICAS_CUSTOM_ID,selectedMicasPieces} from '../dist/micas-studio-data.mjs';
 import {CUSTOM_MENS_ID,selectedMensPieces} from '../dist/mens-custom-items.mjs';
 export const BAG='baggu-fig-crescent-bag';
@@ -32,6 +34,8 @@ export const fittingProducts=Object.freeze({
 });
 const supported=(id,env)=>isCustomPilot(id)||id===BAG||id===KAIA||(id===LOOK&&env.AI_FITTING_LOOK==='1')||(id===SKIRT&&env.AI_FITTING_SKIRT==='1');
 const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...headers}});
+const photoDeclined=()=>json({code:'photo_declined',error:'We couldn’t accept this photo. Please choose another.'},422);
+const screeningUnavailable=()=>json({code:'screening_unavailable',error:'We couldn’t check this photo right now. Please try again later.'},503);
 function ownerMatches(request,env){
   const emails=String(env.AI_FITTING_TEST_EMAILS||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
   const email=request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase();
@@ -81,6 +85,10 @@ async function renderPhoto(photo,references,key,fetcher,size,prompt){
     body.append('image[]',photo,'person.jpg');
     references.forEach((reference,index)=>body.append('image[]',reference,(index?'accessory':'product')+(index>1?index:'')+(reference.type==='image/webp'?'.webp':'.jpg')));
     const result=await fetcher(endpoint,{method:'POST',headers:{Authorization:'Bearer '+key},body,signal:AbortSignal.timeout(120_000)});
+    if(!result.ok){
+      const code=(await result.json().catch(()=>null))?.error?.code;
+      if(code==='moderation_blocked'||code==='content_policy_violation')return photoDeclined();
+    }
     if(!result.ok)return json({error:'AI preview couldn’t finish. The original photo is unchanged.'},502);
     const encoded=(await result.json()).data?.[0]?.b64_json;
     if(typeof encoded!=='string'||encoded.length>15_000_000)return json({error:'No preview was returned.'},502);
@@ -92,7 +100,8 @@ async function renderPhoto(photo,references,key,fetcher,size,prompt){
 export async function handleAiFitting(request,env,{fetcher=fetch,reference,loadReference,now=new Date()}={}){
   if(request.method==='GET'){
     const params=new URL(request.url).searchParams;
-    if(params.get('gallery')==='1')return json({canOpenGallery:ownerMatches(request,env)});
+    if(params.get('gallery')==='1')return json({canOpenGallery:false});
+    if(params.get('gallery')==='2')return json({scope:await lookScopeFor(request.headers.get('oai-authenticated-user-id'))});
     const item=params.get('item')||BAG;
     if(!supported(item,env))return json({enabled:false});
     const enabled=eligible(request,env);
@@ -117,22 +126,28 @@ export async function handleAiFitting(request,env,{fetcher=fetch,reference,loadR
     return json({error:'Choose one of the listed preview adjustments.'},400);
   const photo=data.get('photo');
   const item=data.get('item');
-  if(data.get('consent')!=='photo-to-openai-v1'||!supported(item,env)||data.getAll('photo').length!==1)
-    return json({error:'Confirm permission and select the supported listing.'},400);
-  if(!(photo instanceof Blob)||photo.type!=='image/jpeg'||photo.size>MAX_IMAGE||!isJpeg(new Uint8Array(await photo.arrayBuffer())))
+  if(data.get('consent')!=='photo-screen-and-preview-v2'||!supported(item,env)||data.getAll('photo').length!==1)
+    return json({error:'Refresh the Fitting Room, confirm photo permission and choose a supported listing.'},400);
+  const pixels=photo instanceof Blob && photo.type==='image/jpeg' && photo.size<=MAX_IMAGE ? new Uint8Array(await photo.arrayBuffer()) : null;
+  if(!pixels||!isJpeg(pixels))
     return json({error:'Choose a valid photo under 2 MB after resizing.'},400);
   if(!eligible(request,env))return json({error:'Live AI preview is not enabled for this look.'},403);
   let product=isMensFit(item)?mensFittingProducts[item]:fittingProducts[item];
   if(item===CUSTOM_MENS_ID||item===MICAS_CUSTOM_ID){
     const raw=data.get('pieces');let pieces;
     try{if(typeof raw==='string'&&raw.length<=250&&data.getAll('pieces').length===1)pieces=(item===MICAS_CUSTOM_ID?selectedMicasPieces:selectedMensPieces)(JSON.parse(raw));}catch{}
-    if(!pieces)return json({error:'Choose one to three pieces, with no duplicate clothing or accessory types.'},400);
+    if(!pieces)return json({error:'Choose one to four pieces, with no duplicate clothing or accessory types.'},400);
     product={assets:pieces.map(piece=>piece.asset),prompt:mensIdentity+' Ignore any styling, model, or background visible in product references. Apply only these selected retailer pieces where visible in the original photo. Never outpaint cropped body parts or add unselected items. '+pieces.map((piece,index)=>'Image '+(index+2)+': '+piece.instructions).join(' ')};
   }
   const refs=loadReference?(product.assets||[product.asset]).map(loadReference):[reference];
   if(refs.some(ref=>!ref)||refs.length!==(product.assets?.length||1))return json({error:'The listing reference is unavailable.'},503);
   try{
     if(!await reserve(env.DB,now))return json({error:`The fitting pilot allows ${DAY_LIMIT} attempts per UTC day and ${MONTH_LIMIT} per UTC month. Try the sample or 2D preview.`},429);
+    try {
+      if (!await screenFittingUpload(pixels,secret(env),fetcher)) return photoDeclined();
+    } catch {
+      return screeningUnavailable();
+    }
     const size={portrait:'1024x1536',landscape:'1536x1024',square:'1024x1024'};
     return await renderPhoto(photo,refs,secret(env),fetcher,Object.hasOwn(size,data.get('framing'))?size[data.get('framing')]:size.square,[product.prompt,preserveSource,correction?corrections[correction]:null].filter(Boolean).join(' '));
   }catch{return json({error:'AI preview couldn’t finish. The original photo is unchanged.'},503);}

@@ -2,6 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 require('../dist/retailer-products.js');
+require('../dist/product-search.js');
 require('../dist/catalog.js');
 require('../dist/gift-ideas.js');
 require('../dist/list-search.js');
@@ -18,7 +19,7 @@ test('gift cards only resolve to distinct real retailer products with unique pho
     assert.equal(new URL(product.link).protocol,'https:');
     const results=distinctBrowse(search(products,term));
     assert.ok(results.some(row=>row.id===product.id));
-    assert.equal(stateFor({query:term,source:'catalog',count:results.length,filtered:false}),'');
+    assert.equal(stateFor({query:term,source:'catalog',count:results.length,filtered:false}),term);
     assert.equal(completion(term.slice(0,-1),term.length-1,term.length-1,terms(products)).label,term);
   }
 });

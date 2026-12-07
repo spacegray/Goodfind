@@ -44,7 +44,7 @@ export function initialMicasLook(id,requested){
   return Object.hasOwn(micasLooks,requested)&&micasLooks[requested].items.includes(id)?requested:Object.keys(micasLooks).find(key=>micasLooks[key].items.includes(id))??null;
 }
 export function selectedMicasPieces(ids){
-  if(!Array.isArray(ids)||ids.length<1||ids.length>3)return null;
+  if(!Array.isArray(ids)||ids.length<1||ids.length>4)return null;
   const rows=ids.map(id=>typeof id==='string'&&Object.hasOwn(micasPieces,id)?micasPieces[id]:null);
   if(rows.some(row=>!row)||new Set(rows.map(row=>row.slot)).size!==rows.length)return null;
   if(rows.some(row=>row.slot==='dress')&&rows.some(row=>row.slot==='top'||row.slot==='bottom'))return null;
