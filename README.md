@@ -1,6 +1,6 @@
 # Goodfind
 
-[**Try the live demo**](https://goodfind.urbansafariwear.chatgpt.site/)
+[**Try the live demo**](https://goodfindshopping.com/)
 
 Goodfind brings product discovery, shopping lists, and outfit styling into one shopping studio.
 
@@ -8,11 +8,11 @@ Goodfind brings product discovery, shopping lists, and outfit styling into one s
 
 **See how real retailer pieces could look on you.** Upload a photo and select up to three supported garments or accessories. Goodfind uses the product photos as references and your photo as the starting point. It generates a preview of the selected pieces adapted to your pose and perspective, rather than pasting flat cutouts on top of the image.
 
-[![Goodfind’s Fitting Room Studio switching among four MICAS sample outfits](docs/media/fitting-room-studio.gif)](https://goodfind.urbansafariwear.chatgpt.site/try-on.html)
+[![Goodfind’s Fitting Room Studio switching among four MICAS sample outfits](docs/media/fitting-room-studio.gif)](https://goodfindshopping.com/try-on.html)
 
 *Studio walkthrough: four curated looks on fictional sample models.*
 
-[**Explore the Fitting Room**](https://goodfind.urbansafariwear.chatgpt.site/try-on.html) · Sample looks and browser-only 2D try-on are public. AI previews using your own photo are available to invited testers.
+[**Explore the Fitting Room**](https://goodfindshopping.com/try-on.html) · Sample looks and browser-only 2D try-on are public. AI previews using your own photo are available to invited testers.
 
 ### How the try-on works
 
@@ -36,9 +36,9 @@ Goodfind brings product discovery, shopping lists, and outfit styling into one s
 
 | Feature | Experience |
 | --- | --- |
-| **Discover and compare** | Browse real retailer picks and clearly labeled samples in [Closer Look](https://goodfind.urbansafariwear.chatgpt.site/#sample-catalog). Open a product for a larger photo, details, similar finds, and a retailer link. Compare up to three catalog finds. Check sellers for current price and availability. |
+| **Discover and compare** | Browse real retailer picks and clearly labeled samples in [Closer Look](https://goodfindshopping.com/#sample-catalog). Open a product for a larger photo, details, similar finds, and a retailer link. Compare up to three catalog finds. Check sellers for current price and availability. |
 | **Mobile browsing** | Search directly from the portrait hero. In Closer Look, one **Filters** panel holds category, store, and sort. Browse eight cards at a time with **Load more**. Returning from a listing restores your filters and the number of cards you loaded. |
-| **Gift ideas** | Browse the [Gift Edit](https://goodfind.urbansafariwear.chatgpt.site/#gifts), filter by gifts for men or women, or start with a suggested search. |
+| **Gift ideas** | Browse the [Gift Edit](https://goodfindshopping.com/#gifts), filter by gifts for men or women, or start with a suggested search. |
 | **Shopping lists and search** | Add items one per line, check them off, and save named lists. Accept a text suggestion by tapping it or pressing Tab. **Find matches** looks locally first, then checks previously found listings, then can show Google Shopping results inline if live search is available. |
 | **Favorites and outfits** | Save catalog finds and eligible shopping results, group catalog favorites into collections, and put pieces together in the Outfit Board. |
 | **Demo cart** | Explore the checkout flow with sample items and $200 in simulated credit. The demo does not process payments or place orders. Retailer picks can be collected separately and opened at the seller. |
